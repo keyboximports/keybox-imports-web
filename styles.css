@@ -289,9 +289,9 @@ p{ margin:0; }
   z-index: 2;
 }
 .hero-device-applewatch{
-  width: 13%;
-  right: 16%;
-  top: 30%;
+  width: 8%;
+  right: 17%;
+  top: 32%;
   z-index: 5;
 }
 .hero-mac{ width: 100%; height: auto; display: block; }
