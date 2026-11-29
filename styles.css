@@ -271,9 +271,9 @@ p{ margin:0; }
   z-index: 4;
 }
 .hero-device-phone{
-  width: 13%;
-  left: 40%;
-  bottom: -6%;
+  width: 11%;
+  right: 3%;
+  top: 14%;
   z-index: 4;
 }
 .hero-device-airpodspro{
@@ -290,8 +290,8 @@ p{ margin:0; }
 }
 .hero-device-applewatch{
   width: 8%;
-  right: 17%;
-  top: 32%;
+  right: 13%;
+  top: 38%;
   z-index: 5;
 }
 .hero-mac{ width: 100%; height: auto; display: block; }
