@@ -109,6 +109,7 @@ function setupHeroParallax() {
     { el: document.getElementById("heroDevicePhone"), mx: -16, my: 10 },
     { el: document.getElementById("heroDeviceAirpodsPro"), mx: 20, my: 16 },
     { el: document.getElementById("heroDeviceKeyboard"), mx: -18, my: 12 },
+    { el: document.getElementById("heroDeviceAppleWatch"), mx: 16, my: -14 },
   ].filter((d) => d.el);
   if (!visual || !devices.length) return;
   const reduced = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;

@@ -288,6 +288,12 @@ p{ margin:0; }
   bottom: -14%;
   z-index: 2;
 }
+.hero-device-applewatch{
+  width: 13%;
+  right: 16%;
+  top: 30%;
+  z-index: 5;
+}
 .hero-mac{ width: 100%; height: auto; display: block; }
 .hero-mac-air{
   filter:
@@ -380,9 +386,21 @@ p{ margin:0; }
   0%, 100%{ transform: translateY(0) rotate(-1.6deg); }
   50%{ transform: translateY(-9px) rotate(-0.6deg); }
 }
+.hero-mac-applewatch{
+  filter:
+    drop-shadow(0 12px 16px rgba(10,14,22,0.5))
+    drop-shadow(0 6px 16px rgba(108,99,255,0.3));
+  animation: heroFloatAppleWatch 5.8s ease-in-out infinite;
+  animation-delay: .65s;
+}
+@keyframes heroFloatAppleWatch{
+  0%, 100%{ transform: translateY(0) rotate(3deg); }
+  50%{ transform: translateY(-10px) rotate(4.5deg); }
+}
 @media (prefers-reduced-motion: reduce){
   .hero-mac-air, .hero-mac-pro, .hero-mac-ipadpro, .hero-mac-ipadmini,
-  .hero-mac-airpodsmax, .hero-mac-phone, .hero-mac-airpodspro, .hero-mac-keyboard{ animation: none; }
+  .hero-mac-airpodsmax, .hero-mac-phone, .hero-mac-airpodspro, .hero-mac-keyboard,
+  .hero-mac-applewatch{ animation: none; }
 }
 
 /* ---------- categories ---------- */
