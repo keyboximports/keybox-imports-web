@@ -47,11 +47,18 @@ const CIUDADES = {
 
   const macs = PRODUCTS.filter(p => p.category === 'macbooks'), acc = PRODUCTS.filter(p => p.category !== 'macbooks');
   $('#listaMac').innerHTML = macs.map(p => `<article class="mac" id="p-${html(p.id)}">
-    <button class="foto" data-ver="${html(p.id)}" aria-label="Ver fotos y detalles de ${html(p.name)}">${foto(p)}${nFotos(p)}</button>
-    <h3>${html(p.name)}</h3><p class="ideal">${html(p.idealFor || p.condition)}</p>
+    <button class="foto" data-ver="${html(p.id)}" aria-label="Ver ${p.photos.length} ${p.photos.length === 1 ? 'foto' : 'fotos'} y detalles de ${html(p.name)}">${foto(p)}${nFotos(p)}</button>
+    <h3>${p.page ? `<a href="${html(p.page)}" data-ver="${html(p.id)}">${html(p.name)}</a>` : html(p.name)}</h3><p class="ideal">${html(p.idealFor || p.condition)}</p>
     <dl>${ficha(p).map(([a, b]) => `<dt>${html(a)}</dt><dd>${html(b)}</dd>`).join('')}</dl>
     <div class="compra">${precio(p)}<div class="acc"><button class="tecla" data-mas="${html(p.id)}">Agregar al pedido</button><a class="tecla wa" href="${html(wa(consulta(p)))}" target="_blank" rel="noopener" aria-label="Consultar ${html(p.name)} por WhatsApp">${icono('wa')}</a></div></div></article>`).join('');
   if (macs.length > 1 && macs.every(p => p.cover)) $('#escala').hidden = false;
+  // comparación a detalle: junta las especificaciones y los "details" de cada MacBook
+  const filasMac = p => new Map([['Precio', soles(p.price)], ...ficha(p), ...(p.details || [])]);
+  if (macs.length > 1 && macs.some(p => p.details)) {
+    const cols = macs.map(filasMac), nombres = [...new Set(cols.flatMap(m => [...m.keys()]))];
+    $('#compara').hidden = false;
+    $('#compara').style.setProperty('--col', macs.length); $('#compara table').innerHTML = `<caption class="sr">Comparación de las MacBooks disponibles</caption><thead><tr><td></td>${macs.map(p => `<th scope="col">${html(p.name)}</th>`).join('')}</tr></thead><tbody>${nombres.map(n => `<tr><th scope="row">${html(n)}</th>${cols.map(m => `<td>${html(m.get(n) || 'Consultar')}</td>`).join('')}</tr>`).join('')}</tbody>`;
+  }
   const pintaAcc = cat => {
     $('#listaAcc').innerHTML = acc.filter(p => !cat || p.category === cat).map(p => `<article class="ac" id="p-${html(p.id)}">
       <button class="foto" data-ver="${html(p.id)}" aria-label="Ver fotos y detalles de ${html(p.name)}">${foto(p)}</button>
@@ -68,7 +75,7 @@ const CIUDADES = {
 
   // datos para que Google entienda los productos y sus precios
   const ld = document.createElement('script'); ld.type = 'application/ld+json';
-  ld.textContent = JSON.stringify({ '@context': 'https://schema.org', '@type': 'ItemList', itemListElement: PRODUCTS.filter(p => p.price).map((p, i) => ({ '@type': 'ListItem', position: i + 1, item: { '@type': 'Product', name: p.name, description: p.specs, image: p.photos.map(f => NEGOCIO.sitio + f), offers: { '@type': 'Offer', url: NEGOCIO.sitio + '#' + p.id, price: p.price, priceCurrency: 'PEN', itemCondition: `https://schema.org/${p.condition === 'Nuevo' ? 'New' : 'Used'}Condition`, availability: `https://schema.org/${p.availability === 'pocas' ? 'LimitedAvailability' : 'InStock'}`, seller: { '@type': 'Organization', name: 'KEYBOX IMPORTS' } } } })) });
+  ld.textContent = JSON.stringify({ '@context': 'https://schema.org', '@type': 'ItemList', itemListElement: PRODUCTS.filter(p => p.price).map((p, i) => ({ '@type': 'ListItem', position: i + 1, item: { '@type': 'Product', name: p.name, description: p.specs, image: p.photos.map(f => NEGOCIO.sitio + f), offers: { '@type': 'Offer', url: NEGOCIO.sitio + (p.page || '#' + p.id), price: p.price, priceCurrency: 'PEN', itemCondition: `https://schema.org/${p.condition === 'Nuevo' ? 'New' : 'Used'}Condition`, availability: `https://schema.org/${p.availability === 'pocas' ? 'LimitedAvailability' : 'InStock'}`, seller: { '@type': 'Organization', name: 'KEYBOX IMPORTS' } } } })) });
   document.head.append(ld);
 
   /* ---------- ficha del producto ---------- */
@@ -91,7 +98,7 @@ const CIUDADES = {
     $('#minis').innerHTML = p.photos.map((f, i) => `<button data-n="${i}" aria-label="Ver foto ${i + 1}"><img src="${html(f)}" alt="" loading="lazy"></button>`).join(''); $('#fAnt').hidden = $('#fSig').hidden = $('#minis').hidden = p.photos.length < 2;
     $('#fInfo').innerHTML = `<h2 id="fNombre">${html(p.name)}</h2><p class="ideal">${html(p.idealFor || p.specs)}</p>
       <dl><dt>Condición</dt><dd>${html(p.condition)}</dd>${[...(esMac ? ficha(p) : p.fits ? [['Compatible con', p.fits]] : []), ...(p.details || [])].map(([a, b]) => `<dt>${html(a)}</dt><dd>${html(b)}</dd>`).join('')}<dt>Stock</dt><dd>${stock(p)}</dd></dl>
-      ${precio(p)}<div class="acc"><button class="tecla grande" data-mas="${html(p.id)}">Agregar al pedido</button><a class="tecla wa grande" href="${html(wa(consulta(p)))}" target="_blank" rel="noopener">${icono('wa')}Consultar por WhatsApp</a></div>
+      <div class="barra">${precio(p)}<div class="acc"><button class="tecla grande" data-mas="${html(p.id)}">Agregar al pedido</button><a class="tecla wa grande" href="${html(wa(consulta(p)))}" target="_blank" rel="noopener">${icono('wa')}<span class="largo">Consultar por WhatsApp</span></a></div></div>
       <ul class="notas">${(p.notes ? p.notes.map(html) : esMac ? ['10 meses de garantía', 'Revisada y libre de cuentas de iCloud', 'Video en HD antes de que decidas'] : p.category === 'fundas' ? ['El modelo de tu MacBook está grabado en su base', 'Confirmamos compatibilidad por WhatsApp'] : ['Confirmamos compatibilidad por WhatsApp']).map(t => `<li>${icono('ok')}${t}</li>`).join('')}</ul>
       <button class="copia" data-copia="${html(p.id)}">Copiar enlace de este producto</button>`;
     dF.showModal(); dF.querySelector('.hoja').scrollTop = 0; $('#fInfo').scrollTop = 0; irFoto(inicial, false); marcaFoto(); hash('#' + id);
@@ -124,8 +131,8 @@ const CIUDADES = {
   $('#verPedido').onclick = () => { pintaPedido(); dP.showModal(); };
   document.addEventListener('click', e => {
     const t = e.target.closest('[data-mas],[data-menos],[data-sube],[data-ver],[data-copia]'); if (!t) return; const d = t.dataset;
-    if (d.ver) abreFicha(d.ver, t);
-    else if (d.copia) { const u = NEGOCIO.sitio + '#' + d.copia; navigator.clipboard?.writeText(u).then(() => avisa('Enlace copiado'), () => avisa(u)); }
+    if (d.ver) { if (t.href && (e.metaKey || e.ctrlKey || e.shiftKey)) return; e.preventDefault(); abreFicha(d.ver, t.closest('.mac,.ac')?.querySelector('.foto') || t); }
+    else if (d.copia) { const u = NEGOCIO.sitio + (prod(d.copia)?.page || '#' + d.copia); navigator.clipboard?.writeText(u).then(() => avisa('Enlace copiado'), () => avisa(u)); }
     else { const id = d.mas || d.sube || d.menos; ped[id] = Math.min(9, (ped[id] || 0) + (d.menos ? -1 : 1)); if (ped[id] < 1) delete ped[id]; pintaPedido(); if (d.mas) { vuela(prod(id), t); avisa(`${prod(id).name} está en tu pedido`); } else ($(`#pLista [data-${d.menos ? 'menos' : 'sube'}="${CSS.escape(id)}"]`) || $('#pedido .cerrar')).focus(); }
   });
   // la foto del producto vuela hasta el botón Pedido
@@ -138,7 +145,7 @@ const CIUDADES = {
   }
   // el borde iluminado de cada foto sigue al puntero
   addEventListener('pointermove', e => { const f = e.pointerType === 'mouse' && e.target.closest?.('.foto'); if (f) { const q = f.getBoundingClientRect(); f.style.setProperty('--mx', e.clientX - q.left + 'px'); f.style.setProperty('--my', e.clientY - q.top + 'px'); } }, { passive: true });
-  const porHash = () => { const id = decodeURIComponent(location.hash.slice(1)); if (prod(id) && !dF.open) abreFicha(id); };
+  const porHash = () => { const id = decodeURIComponent(location.hash.slice(1)); if (prod(id) && !dF.open) abreFicha(id); else if (id === 'pedido' && !dP.open) { hash(''); $('#verPedido').click(); } };
   addEventListener('hashchange', porHash);
 
   /* ---------- opiniones de clientes ---------- */

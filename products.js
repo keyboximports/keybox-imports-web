@@ -28,6 +28,7 @@
  *  coverPhoto    -> (opcional) número de la foto con la que se abre la galería (1 = la primera).
  *  idealFor      -> (opcional) una frase corta sobre para quién es el equipo.
  *  fits          -> (opcional) con qué modelos funciona el accesorio.
+ *  page          -> (opcional) carpeta con la página propia del equipo, si existe.
  *  details       -> (opcional) más datos para la ficha: [["Colores", "Negro o blanco"], ...]
  *  notes         -> (opcional) frases con visto bueno al final de la ficha: ["Texto", ...]
  *
@@ -74,6 +75,15 @@ const PRODUCTS = [
     cover: "assets/portadas/macbook-pro-2020-13.webp",
     coverPhoto: 2,
     idealFor: "Para programar, estudiar y trabajar todos los días",
+    page: "macbook-pro-2020-13/",
+    details: [
+      ["Resolución", "2560 x 1600, Retina"],
+      ["Puertos", "4 USB-C (Thunderbolt 3)"],
+      ["Touch ID", "Sí, con Touch Bar"],
+      ["Carga", "USB-C"],
+      ["Peso", "1.4 kg"],
+      ["Última versión de macOS", "macOS 26 Tahoe"],
+    ],
     photos: [
       "assets/products/macbook-pro-2020-13-1.webp",
       "assets/products/macbook-pro-2020-13-2.webp",
@@ -97,6 +107,15 @@ const PRODUCTS = [
     cover: "assets/portadas/macbook-pro-2019-16.webp",
     coverPhoto: 2,
     idealFor: "Para diseño, edición y quien quiere pantalla grande",
+    page: "macbook-pro-2019-16/",
+    details: [
+      ["Resolución", "3072 x 1920, Retina"],
+      ["Puertos", "4 USB-C (Thunderbolt 3)"],
+      ["Touch ID", "Sí, con Touch Bar"],
+      ["Carga", "USB-C"],
+      ["Peso", "2 kg"],
+      ["Última versión de macOS", "macOS 26 Tahoe"],
+    ],
     photos: [
       "assets/products/macbook-pro-2019-16-1.webp",
       "assets/products/macbook-pro-2019-16-2.webp",
@@ -121,6 +140,15 @@ const PRODUCTS = [
     cover: "assets/portadas/macbook-air-2017.webp",
     coverPhoto: 2,
     idealFor: "Para tareas y uso básico, al menor precio",
+    page: "macbook-air-2017/",
+    details: [
+      ["Resolución", "1440 x 900"],
+      ["Puertos", "2 USB, Thunderbolt 2 y lector SD"],
+      ["Touch ID", "No"],
+      ["Carga", "MagSafe 2"],
+      ["Peso", "1.35 kg"],
+      ["Última versión de macOS", "macOS 12 Monterey"],
+    ],
     photos: [
       "assets/products/macbook-air-2017-1.webp",
       "assets/products/macbook-air-2017-2.webp",

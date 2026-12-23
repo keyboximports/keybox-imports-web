@@ -103,6 +103,16 @@ dt,dd{padding:9px 0;border-top:1px solid var(--linea)}dt{color:var(--gris);paddi
 .precio strong{font-size:clamp(32px,2.900vw,42px);font-weight:800;font-stretch:108%;letter-spacing:-.025em;line-height:1.05;white-space:nowrap}
 .precio s{color:var(--gris)}.precio em{font-style:normal;font-weight:600;color:var(--agua)}
 .compra .acc{flex-wrap:nowrap;gap:10px}.compra .acc .tecla:first-child{flex:1}
+.mac h3 a{text-decoration:none}.mac h3 a:hover{text-decoration:underline;text-underline-offset:5px;text-decoration-thickness:2px}
+#compara summary{list-style:none}#compara summary::-webkit-details-marker{display:none}
+#compara[open] summary{transform:translateY(2px);box-shadow:0 0 0 var(--b)}
+#compara .tabla{margin-top:30px}
+#compara table{width:100%;border-collapse:collapse;table-layout:fixed}
+#compara th,#compara td{padding:13px 16px 13px 0;text-align:left;vertical-align:top;border-top:1px solid var(--linea)}
+#compara thead th{border:0;font-size:20px;font-weight:800;font-stretch:108%;line-height:1.15}#compara thead td{border:0}
+#compara tbody th{color:var(--gris);font-weight:400}#compara tbody td{font-weight:600}
+#compara tbody tr:first-child td{font-size:22px;font-weight:800;letter-spacing:-.02em}
+#compara p{margin-top:22px;max-width:44em;color:var(--gris);font-size:16px}
 #accesorios{padding-top:0;scroll-margin-top:32px}
 #listaAcc{display:grid;grid-template-columns:repeat(3,1fr);gap:34px clamp(14px,1.800vw,24px)}
 @media(min-width:1180px){#listaAcc{grid-template-columns:repeat(6,1fr)}}
@@ -211,6 +221,14 @@ dt,dd{padding:9px 0;border-top:1px solid var(--linea)}dt{color:var(--gris);paddi
 .redes a{display:flex;justify-content:space-between;gap:14px;padding:12px 0;border-top:1px solid var(--linea);text-decoration:none}.redes p{margin-bottom:14px}
 .redes a span{color:var(--gris);text-align:right}.redes a:hover b{text-decoration:underline;text-underline-offset:4px}
 
+/* ---------- preguntas ---------- */
+#preguntas{background:var(--fondo2);display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.200fr);gap:32px clamp(32px,6vw,96px);align-items:start}
+#preguntas details{border-top:1px solid var(--linea)}#preguntas details:last-child{border-bottom:1px solid var(--linea)}
+#preguntas summary{display:flex;align-items:center;justify-content:space-between;gap:20px;padding:18px 0;font-size:20px;font-weight:600;line-height:1.3;cursor:pointer;list-style:none}#preguntas summary::-webkit-details-marker{display:none}
+#preguntas summary::after{content:"+";flex:none;display:grid;place-items:center;width:38px;height:36px;border-radius:9px;background:#2a3550;box-shadow:0 4px 0 #090d16;font-weight:700;font-size:22px;line-height:1;transition:transform .08s,box-shadow .08s}
+#preguntas details[open] summary::after{content:"−";background:var(--boton);transform:translateY(3px);box-shadow:0 1px 0 var(--boton2)}
+#preguntas p{padding:0 58px 22px 0;color:#d5dbe7;max-width:42em}
+
 /* ---------- visítanos ---------- */
 #visitanos{background:radial-gradient(620px circle at 16% 20%,rgba(108,99,255,.20),transparent 62%),radial-gradient(620px circle at 84% 82%,rgba(46,196,182,.14),transparent 62%),#0a0e16;display:grid;grid-template-columns:1.300fr 1fr;gap:28px 64px;padding-bottom:clamp(48px,5vw,80px)}
 #visitanos .dir{font-size:20px;margin-top:18px;font-weight:500}
@@ -242,6 +260,17 @@ dialog::backdrop{background:rgba(5,7,10,.74)}
 .info h2{font-size:clamp(26px,2.600vw,36px);padding-right:52px}.info .ideal{color:var(--gris);margin:8px 0 20px}
 .info .precio{margin:22px 0 18px}.info .acc{flex-direction:column}.info .acc .tecla{width:100%}
 .info .notas{list-style:none;padding:0;margin:26px 0 0;font-size:16px}.info .notas li{display:flex;gap:10px;padding:5px 0}.info .notas svg{width:20px;color:var(--agua)}
+/* precio y botones: en el celular quedan fijos abajo mientras se ve la ficha */
+.barra{display:contents}
+@media(min-width:901px){.info dl{order:2;margin-top:26px}.info .notas{order:3}.info .copia{order:4}.info .precio{margin-top:4px}}
+/* página propia de cada MacBook */
+.prod{display:grid;grid-template-columns:minmax(0,1.300fr) minmax(0,1fr);gap:0 clamp(28px,4vw,64px);padding:clamp(20px,3vw,48px) max(var(--lado),calc((100vw - 1320px)/2)) clamp(48px,6vw,90px)}
+.prod .galeria{height:min(78vh,760px);border-radius:24px;overflow:hidden;position:sticky;top:calc(var(--alto-cab) + 20px)}
+.prod .info{padding:6px 0 0;overflow:visible}.prod .info h1{font-size:clamp(32px,3.400vw,52px);font-stretch:112%}
+.prod .volver{color:var(--gris);margin-bottom:18px;text-underline-offset:4px;align-self:flex-start}
+.prod .fin{border-left:4px solid var(--agua);padding:4px 0 4px 16px;margin:20px 0;font-weight:600}
+.otras{padding-top:0}.otras h2{margin-bottom:28px}.otras ul{list-style:none;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(18px,2.200vw,32px)}
+.otras li a{text-decoration:none;display:block}.otras .foto{aspect-ratio:16/9}.otras .foto img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 100%}.otras b{display:block;font-size:24px;font-weight:800;margin-top:16px}.otras li span{color:var(--gris)}.otras .foto span{color:inherit}
 .info .copia{align-self:flex-start;margin-top:18px;border:0;background:none;padding:8px 0;font:500 16px Archivo,Arial,sans-serif;color:var(--gris);text-decoration:underline;text-underline-offset:4px;cursor:pointer}
 #pedido{width:min(470px,100vw);height:100vh;height:100dvh;margin:0 0 0 auto}
 #pedido .hoja{display:flex;flex-direction:column;height:100%;padding:20px 24px max(22px,env(safe-area-inset-bottom))}
@@ -294,6 +323,15 @@ dialog[open]{animation:sube .22s cubic-bezier(.2,.8,.2,1)}#pedido[open]{animatio
   #visitanos{grid-template-columns:1fr}
   #ficha{width:100vw;height:100dvh;border-radius:0;margin:0}#ficha .hoja{display:block;overflow-y:auto}.galeria{height:min(112vw,64vh)}.info{padding:24px var(--lado) 40px;overflow:visible}
   .fl{top:calc(50% - 68px)}
+  #compara{margin-top:40px}
+  .barra{position:sticky;bottom:0;z-index:2;order:0;display:flex;align-items:center;justify-content:space-between;gap:12px;margin:18px calc(-1*var(--lado)) 0;padding:12px var(--lado) calc(14px + env(safe-area-inset-bottom));background:var(--fondo2);box-shadow:0 -1px 0 var(--linea),0 -18px 24px -8px rgba(12,17,28,.7)}
+  .info .barra .precio{margin:0;display:block;line-height:1.15}.barra .precio strong{font-size:25px;display:block}.barra .precio s{font-size:15px}.barra .precio em{display:none}
+  .info .barra .acc{flex-direction:row;flex-wrap:nowrap;gap:9px}.info .barra .acc .tecla{width:auto;min-height:48px;padding:0 16px;font-size:16px}
+  .barra .largo{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+  dialog[open] #aviso{bottom:104px}
+  #preguntas{grid-template-columns:1fr}#preguntas p{padding-right:0}
+  .prod{display:block;padding:0 0 40px}.prod .galeria{position:relative;top:0;border-radius:0;height:min(104vw,62vh)}.prod .info{padding:22px var(--lado) 0;background:var(--fondo2)}
+  .otras ul{grid-template-columns:1fr}
 }
 @media(max-width:560px){
   body{font-size:16px}
@@ -305,6 +343,9 @@ dialog[open]{animation:sube .22s cubic-bezier(.2,.8,.2,1)}#pedido[open]{animatio
   #garantia{grid-template-columns:1fr}#meses{grid-template-columns:repeat(5,1fr);gap:12px 8px}
   #listaAcc{grid-template-columns:1fr 1fr;gap:30px 14px}.ac .pie .tecla{padding:0 13px}.ac h3{font-size:17px}
   .ac:last-child:nth-child(odd){grid-column:span 2}.ac:last-child:nth-child(odd) .foto{aspect-ratio:2/1}
+  #compara summary{width:100%}#compara table,#compara tbody{display:block}#compara thead,#compara tr{display:grid;grid-template-columns:repeat(var(--col,3),1fr);gap:0 12px}#compara thead{display:block}#compara thead td{display:none}
+  #compara tr{padding:11px 0;border-top:1px solid var(--linea)}#compara thead tr{border:0}#compara th,#compara td{border:0;padding:0}#compara tbody th{grid-column:1/-1;font-size:14px;margin-bottom:3px}#compara tbody td{font-size:15px;line-height:1.3}#compara thead th{font-size:16px}#compara tbody tr:first-child td{font-size:18px}
+  #preguntas summary{font-size:18px}
   #opciones li{font-size:16px}footer .lema{flex-basis:100%}
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation-duration:.01ms!important;transition:none!important}}
