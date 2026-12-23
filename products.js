@@ -118,7 +118,7 @@ const PRODUCTS = [
     icon: "macbook",
     cover: "assets/portadas/macbook-air-2017.webp",
     coverPhoto: 2,
-    idealFor: "Para clases, Office y navegar, al menor precio",
+    idealFor: "Para tareas y uso básico, al menor precio",
     photos: [
       "assets/products/macbook-air-2017-1.webp",
       "assets/products/macbook-air-2017-2.webp",

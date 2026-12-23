@@ -234,7 +234,12 @@ const CIUDADES = {
   // zona donde se encuadra la caja: a la derecha del texto, o debajo de él en pantallas angostas
   const zona = () => { const w = hHero.clientWidth, h = hHero.clientHeight; return innerWidth <= 900 ? { x: 0, y: 0, w, h: Math.min(w * 1.08, 560), vert: true } : { x: w * 0.37, y: 0, w: w * 0.63, h }; };
   const alta = () => innerWidth <= 900, imagen = n => `assets/${n}${alta() ? '-cel' : ''}.webp`;
-  let puede = !navigator.connection?.saveData; if (puede) try { puede = !!document.createElement('canvas').getContext('webgl2'); } catch { puede = false; }
+  // sin aceleración gráfica se muestran las imágenes fijas: así la página no se traba
+  let puede = !navigator.connection?.saveData; if (puede) try {
+    const gl = document.createElement('canvas').getContext('webgl2', { failIfMajorPerformanceCaveat: true }), inf = gl?.getExtension('WEBGL_debug_renderer_info');
+    puede = !!gl && !/swiftshader|llvmpipe|softpipe|software|basic render/i.test(String(gl.getParameter(inf ? inf.UNMASKED_RENDERER_WEBGL : gl.RENDERER)));
+    gl?.getExtension('WEBGL_lose_context')?.loseContext();
+  } catch { puede = false; }
   if (puede && !quieto) raiz.classList.add('viaje');
   // cuánto se ha bajado mientras la portada está fija: 0 al empezar, 1 cuando la pantalla llena todo
   const baja = () => {
