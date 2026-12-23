@@ -151,7 +151,7 @@ const CIUDADES = {
   /* ---------- opiniones de clientes ---------- */
   if (typeof OPINIONES === 'object' && OPINIONES.lista.length) {
     const o = OPINIONES, citas = $('#citas'), noms = $('#nombres'); let cual = -1;
-    $('#oPor').textContent = $('#aPor').textContent = o.recomienda + '%'; $('#oTotal').textContent = $('#aTotal').textContent = o.total; $('#oFecha').textContent = o.fecha; $('#oEnlace').href = o.enlace;
+    $('#oPor').textContent = $('#aPor').textContent = o.recomienda + '%'; $('#oTotal').textContent = o.total; $('#oFecha').textContent = o.fecha; $('#oEnlace').href = o.enlace;
     citas.innerHTML = o.lista.map((c, i) => `<figure data-i="${i}"><blockquote>«${html(c.texto)}»</blockquote><figcaption>${html(c.nombre)}, ${html(c.cuando)}</figcaption></figure>`).join('');
     noms.innerHTML = o.lista.map((c, i) => `<button class="tecla clara" data-i="${i}" aria-label="Opinión de ${html(c.nombre)}">${html(c.nombre)}</button>`).join('');
     const figs = [...citas.children], izq = f => f.offsetLeft - citas.offsetLeft - parseFloat(getComputedStyle(citas).paddingLeft);
