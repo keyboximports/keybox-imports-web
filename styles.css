@@ -102,6 +102,8 @@ dt,dd{padding:9px 0;border-top:1px solid var(--linea)}dt{color:var(--gris);paddi
 .precio{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 12px;margin-bottom:16px}
 .precio strong{font-size:clamp(32px,2.900vw,42px);font-weight:800;font-stretch:108%;letter-spacing:-.025em;line-height:1.05;white-space:nowrap}
 .precio s{color:var(--gris)}.precio em{font-style:normal;font-weight:600;color:var(--agua)}
+/* precio, ahorro y botones a la misma altura en las tres MacBooks, a cualquier ancho */
+.mac .compra{display:flex;flex-direction:column}.mac .compra .acc{margin-top:auto}.mac .precio em{flex-basis:100%}
 .compra .acc{flex-wrap:nowrap;gap:10px}.compra .acc .tecla:first-child{flex:1}
 .mac h3 a{text-decoration:none}.mac h3 a:hover{text-decoration:underline;text-underline-offset:5px;text-decoration-thickness:2px}
 #compara summary{list-style:none}#compara summary::-webkit-details-marker{display:none}
