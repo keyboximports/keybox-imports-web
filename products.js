@@ -15,7 +15,7 @@
  *  coverPhoto (foto que abre la galería, 1 = la primera), idealFor, fits,
  *  page (carpeta de su página propia), details ([["Dato", "Valor"]]), notes.
  *
- * Versión: 30
+ * Versión: 2612231331
  */
 
 const PRODUCTS = [
@@ -145,7 +145,7 @@ const PRODUCTS = [
     "condition": "Nuevo",
     "specs": "Compatible con MacBook Pro 13\"",
     "price": 40,
-    "originalPrice": null,
+    "originalPrice": 70,
     "availability": "disponible",
     "icon": "case",
     "cover": "assets/portadas/funda-macbook-pro-13.webp",
@@ -165,7 +165,7 @@ const PRODUCTS = [
     "condition": "Nuevo",
     "specs": "Compatible con MacBook Pro 15\"",
     "price": 50,
-    "originalPrice": null,
+    "originalPrice": 80,
     "availability": "disponible",
     "icon": "case",
     "cover": "assets/portadas/funda-macbook-pro-15.webp",
@@ -185,7 +185,7 @@ const PRODUCTS = [
     "condition": "Usado",
     "specs": "Compatible con MacBook Air / Pro",
     "price": 169,
-    "originalPrice": null,
+    "originalPrice": 199,
     "availability": "disponible",
     "icon": "charger",
     "cover": "assets/portadas/cargador-usb-c-61w.webp",
@@ -207,7 +207,7 @@ const PRODUCTS = [
     "condition": "Usado",
     "specs": "Compatible con MacBook Pro",
     "price": 189,
-    "originalPrice": null,
+    "originalPrice": 246,
     "availability": "disponible",
     "icon": "charger",
     "cover": "assets/portadas/cargador-usb-c-87w.webp",
