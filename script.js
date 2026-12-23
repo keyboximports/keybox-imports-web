@@ -50,13 +50,13 @@ const CIUDADES = {
     <button class="foto" data-ver="${html(p.id)}" aria-label="Ver fotos y detalles de ${html(p.name)}">${foto(p)}${nFotos(p)}</button>
     <h3>${html(p.name)}</h3><p class="ideal">${html(p.idealFor || p.condition)}</p>
     <dl>${ficha(p).map(([a, b]) => `<dt>${a}</dt><dd>${html(b)}</dd>`).join('')}</dl>
-    <div class="compra">${precio(p)}<div class="acc"><button class="tecla nar" data-mas="${html(p.id)}">Agregar al pedido</button><a class="tecla wa" href="${html(wa(consulta(p)))}" target="_blank" rel="noopener" aria-label="Consultar ${html(p.name)} por WhatsApp">${icono('wa')}</a></div></div></article>`).join('');
+    <div class="compra">${precio(p)}<div class="acc"><button class="tecla" data-mas="${html(p.id)}">Agregar al pedido</button><a class="tecla wa" href="${html(wa(consulta(p)))}" target="_blank" rel="noopener" aria-label="Consultar ${html(p.name)} por WhatsApp">${icono('wa')}</a></div></div></article>`).join('');
   if (macs.length > 1 && macs.every(p => p.cover)) $('#escala').hidden = false;
   const pintaAcc = cat => {
     $('#listaAcc').innerHTML = acc.filter(p => !cat || p.category === cat).map(p => `<article class="ac" id="p-${html(p.id)}">
       <button class="foto" data-ver="${html(p.id)}" aria-label="Ver fotos y detalles de ${html(p.name)}">${foto(p)}</button>
       <h3>${html(p.name)}</h3><p>${html(p.condition)}. ${html(p.fits || p.specs)}</p>
-      <div class="pie"><strong>${soles(p.price)}${p.originalPrice > p.price ? `<s>${soles(p.originalPrice)}</s>` : ''}</strong><button class="tecla nar" data-mas="${html(p.id)}" aria-label="Agregar ${html(p.name)} al pedido">Agregar</button></div></article>`).join('');
+      <div class="pie"><strong>${soles(p.price)}${p.originalPrice > p.price ? `<s>${soles(p.originalPrice)}</s>` : ''}</strong><button class="tecla" data-mas="${html(p.id)}" aria-label="Agregar ${html(p.name)} al pedido">Agregar</button></div></article>`).join('');
   };
   pintaAcc('');
   if (acc.length > 6) { // el filtro aparece solo cuando hay suficientes accesorios
@@ -83,7 +83,7 @@ const CIUDADES = {
     $('#minis').innerHTML = p.photos.map((f, i) => `<button data-n="${i}" aria-label="Ver foto ${i + 1}"><img src="${html(f)}" alt="" loading="lazy"></button>`).join(''); $('#fAnt').hidden = $('#fSig').hidden = $('#minis').hidden = p.photos.length < 2;
     $('#fInfo').innerHTML = `<h2 id="fNombre">${html(p.name)}</h2><p class="ideal">${html(p.idealFor || p.specs)}</p>
       <dl><dt>Condición</dt><dd>${html(p.condition)}</dd>${(esMac ? ficha(p) : p.fits ? [['Compatible con', p.fits]] : []).map(([a, b]) => `<dt>${a}</dt><dd>${html(b)}</dd>`).join('')}<dt>Stock</dt><dd>${stock(p)}</dd></dl>
-      ${precio(p)}<div class="acc"><button class="tecla nar grande" data-mas="${html(p.id)}">Agregar al pedido</button><a class="tecla wa grande" href="${html(wa(consulta(p)))}" target="_blank" rel="noopener">${icono('wa')}Consultar por WhatsApp</a></div>
+      ${precio(p)}<div class="acc"><button class="tecla grande" data-mas="${html(p.id)}">Agregar al pedido</button><a class="tecla wa grande" href="${html(wa(consulta(p)))}" target="_blank" rel="noopener">${icono('wa')}Consultar por WhatsApp</a></div>
       <ul class="notas">${(esMac ? ['10 meses de garantía', 'Revisada y libre de cuentas de iCloud', 'Video en HD antes de que decidas'] : p.category === 'fundas' ? ['El modelo de tu MacBook está grabado en su base', 'Confirmamos compatibilidad por WhatsApp'] : ['Confirmamos compatibilidad por WhatsApp']).map(t => `<li>${icono('ok')}${t}</li>`).join('')}</ul>
       <button class="copia" data-copia="${html(p.id)}">Copiar enlace de este producto</button>`;
     dF.showModal(); dF.querySelector('.hoja').scrollTop = 0; $('#fInfo').scrollTop = 0; irFoto(0, false); marcaFoto(); hash('#' + id);
@@ -107,7 +107,7 @@ const CIUDADES = {
     const its = Object.entries(ped), n = its.reduce((a, [, q]) => a + q, 0), total = its.reduce((a, [id, q]) => a + (prod(id).price || 0) * q, 0), falta = its.some(([id]) => prod(id).price == null);
     $('#cuenta').hidden = !n; $('#cuenta').textContent = n; $('#verPedido').setAttribute('aria-label', n ? `Ver tu pedido, ${n} ${n === 1 ? 'producto' : 'productos'}` : 'Ver tu pedido');
     $('#pForma').hidden = !n; guarda('kbx-pedido', ped);
-    $('#pLista').innerHTML = its.map(([id, q]) => { const p = prod(id); return `<div class="it"><img class="m" src="${html(p.cover || p.photos[0] || '')}" alt=""><b>${html(p.name)}</b><strong>${p.price == null ? 'Consultar' : soles(p.price * q)}</strong><div class="cant"><button data-menos="${html(id)}" aria-label="Quitar uno de ${html(p.name)}">−</button><span>${q}</span><button data-sube="${html(id)}" aria-label="Agregar uno de ${html(p.name)}">+</button></div></div>`; }).join('') || '<div class="vacio"><p>Aún no agregas productos. Elige una MacBook o un accesorio y arma tu mensaje en un minuto.</p><button class="tecla nar" data-cierra>Ver catálogo</button></div>';
+    $('#pLista').innerHTML = its.map(([id, q]) => { const p = prod(id); return `<div class="it"><img class="m" src="${html(p.cover || p.photos[0] || '')}" alt=""><b>${html(p.name)}</b><strong>${p.price == null ? 'Consultar' : soles(p.price * q)}</strong><div class="cant"><button data-menos="${html(id)}" aria-label="Quitar uno de ${html(p.name)}">−</button><span>${q}</span><button data-sube="${html(id)}" aria-label="Agregar uno de ${html(p.name)}">+</button></div></div>`; }).join('') || '<div class="vacio"><p>Aún no agregas productos. Elige una MacBook o un accesorio y arma tu mensaje en un minuto.</p><button class="tecla" data-cierra>Ver catálogo</button></div>';
     $('#pTotal').textContent = soles(total); const nom = $('#pNombre').value.trim(), pago = $('#pPago').value; $('#pCiudad').value = ciudad;
     $('#pEnviar').href = wa([`Hola KEYBOX IMPORTS${nom ? ', soy ' + nom : ''}. Quiero consultar este pedido:`, '', ...its.map(([id, q]) => `• ${q} x ${prod(id).name} (${prod(id).specs}): ${prod(id).price == null ? 'por consultar' : soles(prod(id).price * q)}`), '', `Total referencial: ${soles(total)}${falta ? ' más lo que está por consultar' : ''}`, ...(ciudad ? [`Entrega: ${ciudad}`] : []), ...(pago ? [`Pago: ${pago}`] : []), '', `¿Me confirman disponibilidad${its.some(([id]) => prod(id).category === 'macbooks') ? ' y me envían el video en HD' : ''}?`].join('\n'));
   }
@@ -128,7 +128,7 @@ const CIUDADES = {
   const L = 15, svg = $('#peru'), centro = ([c, f]) => [c * L + L / 2, f * L + L / 2], tecla = (c, f, cls, extra = '') => `<rect class="${cls}" x="${c * L + 1}" y="${f * L + 1}" width="${L - 2}" height="${L - 2}" rx="3.5" ${extra}/>`;
   const nombres = Object.keys(CIUDADES).filter(c => CIUDADES[c].mapa), ocupa = new Set(nombres.map(c => CIUDADES[c].mapa.join()));
   svg.innerHTML = PERU.split(',').map((fila, f) => fila.split(' ').map(t => { const [a, n] = t.split('-').map(Number); return Array.from({ length: n }, (_, i) => ocupa.has(a + i + ',' + f) ? '' : tecla(a + i, f, 'c')).join(''); }).join('')).join('') + '<path class="ruta" pathLength="1"/>'
-    + nombres.map(c => { const [x, y] = CIUDADES[c].mapa, der = c === 'Huancayo'; return `<g data-c="${c}"><rect class="h" x="${x * L - 3}" y="${y * L - 3}" width="${L + 6}" height="${L + 6}" rx="6"/>${der ? `<rect x="${x * L + 24}" y="${y * L - 6}" width="96" height="27" rx="7" fill="#fff"/>` : ''}<text x="${der ? x * L + 32 : x * L - 12}" y="${y * L + 14}" text-anchor="${der ? 'start' : 'end'}">${c}</text></g>`; }).join('');
+    + nombres.map(c => { const [x, y] = CIUDADES[c].mapa, der = c === 'Huancayo'; return `<g data-c="${c}"><rect class="h" x="${x * L - 3}" y="${y * L - 3}" width="${L + 6}" height="${L + 6}" rx="6"/>${der ? `<rect x="${x * L + 24}" y="${y * L - 6}" width="96" height="27" rx="7" class="fd"/>` : ''}<text x="${der ? x * L + 32 : x * L - 12}" y="${y * L + 14}" text-anchor="${der ? 'start' : 'end'}">${c}</text></g>`; }).join('');
   $('#ciudades').innerHTML = Object.keys(CIUDADES).map(c => `<button class="tecla clara" data-ciudad="${c}" aria-pressed="false">${c}</button>`).join('');
   function eligeCiudad(c) {
     ciudad = CIUDADES[c] ? c : ''; guarda('kbx-ciudad', ciudad); const ver = ciudad || 'Lima';
@@ -159,11 +159,10 @@ const CIUDADES = {
   $('#anio').textContent = new Date().getFullYear();
 
   /* ---------- cabecera, menú y teclas del final ---------- */
-  const cab = $('#cab'), nav = $('#nav'), menu = $('#menu'), cierraMenu = () => { nav.classList.remove('abre'); menu.setAttribute('aria-expanded', 'false'); };
+  const nav = $('#nav'), menu = $('#menu'), cierraMenu = () => { nav.classList.remove('abre'); menu.setAttribute('aria-expanded', 'false'); };
   menu.onclick = () => menu.setAttribute('aria-expanded', nav.classList.toggle('abre')); nav.onclick = cierraMenu;
   addEventListener('keydown', e => { if (e.key === 'Escape') cierraMenu(); });
-  const obsCab = new IntersectionObserver(([e]) => cab.classList.toggle('fuera', !e.isIntersecting), { rootMargin: '-70px 0px 0px' }); obsCab.observe($('#inicio'));
-  const hunde = i => { i.classList.add('on'); setTimeout(() => i.classList.remove('on'), 170); };
+    const hunde = i => { i.classList.add('on'); setTimeout(() => i.classList.remove('on'), 170); };
   $('#letras').onpointerdown = e => { const i = e.target.closest('i'); if (i) hunde(i); };
 
   /* ---------- 3D ---------- */

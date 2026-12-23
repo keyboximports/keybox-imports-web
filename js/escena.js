@@ -6,7 +6,7 @@
  */
 import * as T from './three.min.js';
 
-const NARANJA = '#ff5a1f', TINTA = '#1d2027';
+const VIOLETA = '#6c63ff', AGUA = '#2ec4b6', TINTA = '#121826';
 const W = 3.12, D = 2.17, ALTO = 0.105, TAPA = 0.05, U = 2.6 / 14.5;
 
 const FILAS = [
@@ -70,9 +70,9 @@ export function crearEscena(canvas, { movil = false } = {}) {
     }
     return pm.fromScene(s, 0.035).texture;
   };
-  const envDia = estudio('#55575c', [['#ffffff', 1.25, 14, 5, 0, 7.5, -5.5], ['#ffffff', 4.5, 5, 2.4, -2, 8, 1], ['#ffffff', 5, 2, 7, -8, 2.5, 2], ['#fff3ec', 3, 2.4, 6, 8, 2, 3], ['#ffffff', 1.6, 9, 1.6, 0, 1.6, 9], ['#ff7a45', 0.9, 14, 14, 0, -6, 0]]);
-  const envNoche = estudio('#1a1d24', [['#ffffff', 2.6, 7, 3, 0, 7, -3], ['#cfdcff', 0.55, 16, 9, 0, 2, -9], ['#ffffff', 0.9, 9, 6, 0, -3, 8], ['#dfe9ff', 5, 0.9, 8, -8, 1, -1], ['#ff7a45', 5, 0.8, 7, 8, 0, -2], ['#ffffff', 1.1, 8, 3, 0, 5, 8]]);
-  const sol = new T.DirectionalLight('#fff4ec', 2.6); sol.position.set(-3.2, 7.5, 4.2); sol.castShadow = true;
+  const envDia = estudio('#55575c', [['#ffffff', 1.25, 14, 5, 0, 7.5, -5.5], ['#ffffff', 4.5, 5, 2.4, -2, 8, 1], ['#ffffff', 5, 2, 7, -8, 2.5, 2], ['#e4fbf8', 3, 2.4, 6, 8, 2, 3], ['#ffffff', 1.6, 9, 1.6, 0, 1.6, 9], ['#5a52d8', 0.8, 14, 14, 0, -6, 0]]);
+  const envNoche = estudio('#1a1d24', [['#ffffff', 2.6, 7, 3, 0, 7, -3], ['#cfdcff', 0.55, 16, 9, 0, 2, -9], ['#ffffff', 0.9, 9, 6, 0, -3, 8], ['#8f88ff', 6, 0.9, 8, -8, 1, -1], ['#2ec4b6', 4.5, 0.8, 7, 8, 0, -2], ['#ffffff', 1.1, 8, 3, 0, 5, 8]]);
+  const sol = new T.DirectionalLight('#f4f5ff', 2.6); sol.position.set(-3.2, 7.5, 4.2); sol.castShadow = true;
   sol.shadow.mapSize.set(movil ? 1024 : 2048, movil ? 1024 : 2048); sol.shadow.radius = 9; sol.shadow.bias = -0.0004; sol.shadow.normalBias = 0.02;
   Object.assign(sol.shadow.camera, { left: -5, right: 5, top: 5, bottom: -5, near: 1, far: 18 }); esc.add(sol, sol.target);
 
@@ -95,7 +95,7 @@ export function crearEscena(canvas, { movil = false } = {}) {
   FILAS.forEach((fila, f) => {
     const h = f ? U : U * 0.62; let x = -1.3;
     fila.forEach(([n, w]) => {
-      const k = { n, x: x + w * U / 2, z: z + h / 2, w, h, y: 0, meta: 0, color: n === 'esc' ? NARANJA : '#17191e' };
+      const k = { n, x: x + w * U / 2, z: z + h / 2, w, h, y: 0, meta: 0, color: n === 'esc' ? VIOLETA : '#17191e' };
       const cla = w + '|' + (f ? 1 : 0); if (!porAncho.has(cla)) porAncho.set(cla, []); porAncho.get(cla).push(k); teclas.push(k); x += w * U;
     }); z += h;
   });
@@ -104,7 +104,7 @@ export function crearEscena(canvas, { movil = false } = {}) {
     for (const k of teclas) {
       const X = (k.x + 1.3) * px, Y = (k.z - zT) * px, largo = k.n.length > 1, f = k.h < U * 0.9;
       lx.font = `500 ${f ? 24 : largo ? 27 : 46}px Archivo, Helvetica, Arial, sans-serif`;
-      if (k.n === 'esc') lx.fillStyle = TINTA; else lx.fillStyle = '#eef0f2';
+      lx.fillStyle = '#eef0f2';
       if (k.w > 1.3 && largo && k.n !== 'esc') { const izq = k.x < 0; lx.textAlign = izq ? 'left' : 'right'; lx.fillText(k.n, X + (izq ? -1 : 1) * (k.w * U * px / 2 - 26), Y + 24); }
       else { lx.textAlign = 'center'; lx.fillText(k.n, X, Y); }
     }
@@ -139,7 +139,7 @@ export function crearEscena(canvas, { movil = false } = {}) {
   const [ca, ax] = lienzo(128, 128); ax.strokeStyle = '#fff'; ax.lineWidth = 9; ax.beginPath(); ax.arc(64, 64, 44, 0, 7); ax.stroke(); const texA = textura(ca);
   for (const [x, zz] of [[-1.42, -0.42], [-1.42, 0.42], [1.42, -0.42], [1.42, 0.42], [-0.72, 0.95], [0.72, 0.95], [-0.95, -0.93], [0, -0.93], [0.95, -0.93]]) {
     const m = new T.Mesh(gt, new T.MeshStandardMaterial({ color: '#3a3e45', metalness: 0.9, roughness: 0.35 })); m.position.set(x, -ALTO / 2 - 0.002, zz); lap.add(m);
-    const a = new T.Mesh(ga, new T.MeshBasicMaterial({ map: texA, color: NARANJA, transparent: true, opacity: 0, depthWrite: false, toneMapped: false })); a.rotation.x = Math.PI / 2; a.position.set(x, -ALTO / 2 - 0.02, zz); lap.add(a); tornillos.push(a);
+    const a = new T.Mesh(ga, new T.MeshBasicMaterial({ map: texA, color: AGUA, transparent: true, opacity: 0, depthWrite: false, toneMapped: false })); a.rotation.x = Math.PI / 2; a.position.set(x, -ALTO / 2 - 0.02, zz); lap.add(a); tornillos.push(a);
   }
 
   // tapa con pantalla
@@ -159,15 +159,15 @@ export function crearEscena(canvas, { movil = false } = {}) {
   let vista = '', escrito = '';
   const fuente = (p, t) => { sx.font = `${p} ${t}px Archivo, Helvetica, Arial, sans-serif`; };
   const fondo = () => {
-    const g = sx.createLinearGradient(0, 0, PW, PH); g.addColorStop(0, '#12141a'); g.addColorStop(1, '#262a34'); sx.fillStyle = g; sx.fillRect(0, 0, PW, PH);
+    const g = sx.createLinearGradient(0, 0, PW, PH); g.addColorStop(0, '#121826'); g.addColorStop(1, '#232c44'); sx.fillStyle = g; sx.fillRect(0, 0, PW, PH);
     const t = (x, y, s, a, c1, c2) => { sx.save(); sx.translate(x, y); sx.rotate(a); const q = sx.createLinearGradient(-s / 2, -s / 2, s / 2, s / 2); q.addColorStop(0, c1); q.addColorStop(1, c2); sx.fillStyle = q; sx.beginPath(); sx.roundRect(-s / 2, -s / 2, s, s, s * 0.24); sx.fill(); sx.restore(); };
-    t(PW * 0.93, PH * 0.98, 620, -0.3, '#ff8a55', '#ff4a10'); t(PW * 0.64, PH * 1.14, 460, 0.22, '#f5f6f7', '#b9bec5'); t(PW * 1.02, PH * 0.25, 330, 0.35, '#3a404d', '#272b35');
+    t(PW * 0.93, PH * 0.98, 620, -0.3, '#8f88ff', '#5148ee'); t(PW * 0.64, PH * 1.14, 460, 0.22, '#56e0d2', '#1fa396'); t(PW * 1.02, PH * 0.25, 330, 0.35, '#35406a', '#232c47');
   };
-  const palomita = (x, y, s) => { sx.strokeStyle = TINTA; sx.lineWidth = s * 0.2; sx.lineCap = sx.lineJoin = 'round'; sx.beginPath(); sx.moveTo(x - s * 0.42, y + s * 0.02); sx.lineTo(x - s * 0.1, y + s * 0.34); sx.lineTo(x + s * 0.46, y - s * 0.32); sx.stroke(); };
+  const palomita = (x, y, s) => { sx.strokeStyle = '#fff'; sx.lineWidth = s * 0.2; sx.lineCap = sx.lineJoin = 'round'; sx.beginPath(); sx.moveTo(x - s * 0.42, y + s * 0.02); sx.lineTo(x - s * 0.1, y + s * 0.34); sx.lineTo(x + s * 0.46, y - s * 0.32); sx.stroke(); };
   function pantalla(v, avance = 1) {
     const cla = v + '|' + escrito + '|' + Math.round(avance * 40); if (cla === vista) return; vista = cla; fondo(); sx.textAlign = 'left'; sx.textBaseline = 'alphabetic';
     if (v === 'inicio') {
-      if (escrito) { let t = 190; do { fuente(800, t); t -= 8; } while (sx.measureText(escrito).width > PW - 190 && t > 50); sx.fillStyle = '#fff'; sx.fillText(escrito, 90, PH * 0.56); const w = sx.measureText(escrito).width; sx.fillStyle = NARANJA; sx.fillRect(100 + w, PH * 0.56 - t * 0.74, 12, t * 0.86); }
+      if (escrito) { let t = 190; do { fuente(800, t); t -= 8; } while (sx.measureText(escrito).width > PW - 190 && t > 50); sx.fillStyle = '#fff'; sx.fillText(escrito, 90, PH * 0.56); const w = sx.measureText(escrito).width; sx.fillStyle = AGUA; sx.fillRect(100 + w, PH * 0.56 - t * 0.74, 12, t * 0.86); }
       else { dibujaK(sx, 190, 190, 200, '#fff', TINTA); fuente(800, 104); sx.fillStyle = '#fff'; sx.fillText('KEYBOX', 90, 430); fuente(500, 46); sx.fillStyle = '#c9ced6'; sx.fillText('Lista para ti', 94, 498); }
     } else {
       const filas = v === 'icloud' ? ['Cuenta de iCloud: ninguna'] : ['Software', 'Funcionamiento'];
@@ -177,8 +177,8 @@ export function crearEscena(canvas, { movil = false } = {}) {
       filas.forEach((t, i) => {
         const a = Math.min(1, Math.max(0, avance * filas.length - i)), y = 330 + i * 128;
         sx.fillStyle = '#e7e9eb'; sx.beginPath(); sx.roundRect(220, y, PW - 440, 104, 24); sx.fill();
-        if (a > 0) { sx.fillStyle = a < 1 ? '#ffc7b0' : NARANJA; sx.beginPath(); sx.roundRect(220, y, Math.max(48, (PW - 440) * a), 104, 24); sx.fill(); }
-        fuente(600, 46); sx.fillStyle = TINTA; sx.fillText(t, 256, y + 68); if (a >= 1) palomita(PW - 290, y + 52, 46);
+        if (a > 0) { sx.fillStyle = a < 1 ? '#c9c5ff' : VIOLETA; sx.beginPath(); sx.roundRect(220, y, Math.max(48, (PW - 440) * a), 104, 24); sx.fill(); }
+        fuente(600, 46); sx.fillStyle = a >= 1 ? '#fff' : TINTA; sx.fillText(t, 256, y + 68); if (a >= 1) palomita(PW - 290, y + 52, 46);
       });
     }
     texS.needsUpdate = true;
@@ -186,7 +186,7 @@ export function crearEscena(canvas, { movil = false } = {}) {
 
   /* ---------- caja ---------- */
   const caja = new T.Group(); esc.add(caja);
-  const negro = new T.MeshStandardMaterial({ color: '#1b1e25', metalness: 0.05, roughness: 0.58 }), forro = new T.MeshStandardMaterial({ color: '#e9eaeb', metalness: 0, roughness: 0.9 });
+  const negro = new T.MeshStandardMaterial({ color: '#6259dc', metalness: 0.05, roughness: 0.5 }), forro = new T.MeshStandardMaterial({ color: '#e9eaeb', metalness: 0, roughness: 0.9 });
   const BW = 3.62, BD = 2.66, BH = 0.62, P = 0.06;
   const cuerpo = new T.Group(), cubre = new T.Group(); caja.add(cuerpo, cubre);
   const pared = (g, w, h, d, x, y, z2, m) => { const o = new T.Mesh(new T.BoxGeometry(w, h, d), m); o.position.set(x, y, z2); o.castShadow = o.receiveShadow = true; g.add(o); return o; };
@@ -205,7 +205,7 @@ export function crearEscena(canvas, { movil = false } = {}) {
   rot.rotation.x = -Math.PI / 2; rot.position.y = TH / 2 + 0.002; cubre.add(rot);
   const [cf, fx] = lienzo(1024, 256), frente = () => { fx.clearRect(0, 0, 1024, 256); fx.fillStyle = '#fff'; fx.textBaseline = 'middle'; fx.textAlign = 'left'; dibujaK(fx, 120, 128, 120, '#fff', TINTA); fx.font = '800 84px Archivo, Helvetica, Arial, sans-serif'; fx.fillText('KEYBOX', 215, 134); }; frente();
   const texF = textura(cf, an); const hoja = new T.Mesh(new T.PlaneGeometry(1.36, 0.34), new T.MeshStandardMaterial({ map: texF, transparent: true, roughness: 0.6 })); hoja.position.set(-BW / 2 + 0.76, BH / 2 - 0.02, BD / 2 + 0.002); cuerpo.add(hoja);
-  const piso = new T.Mesh(new T.PlaneGeometry(40, 40), new T.ShadowMaterial({ color: '#5c1500', opacity: 0.42 })); piso.rotation.x = -Math.PI / 2; piso.receiveShadow = true; esc.add(piso);
+  const piso = new T.Mesh(new T.PlaneGeometry(40, 40), new T.ShadowMaterial({ color: '#04060c', opacity: 0.5 })); piso.rotation.x = -Math.PI / 2; piso.receiveShadow = true; esc.add(piso);
 
   /* ---------- poses ---------- */
   let forzada = null, modo = '', alto = 1, ancho = 1, corr = 0, corrY = 0, apX = 0, apY = 0, apx = 0, apy = 0, tHero = 0, pRev = 0;
@@ -240,7 +240,7 @@ export function crearEscena(canvas, { movil = false } = {}) {
     abre(q('l')); matS.color.setScalar(suave(0.35, 0.75, p));
     if (p < 1.5) pantalla('icloud', suave(0.5, 0.86, p)); else if (p < 2.55) pantalla('pruebas', suave(1.5, 1.94, p)); else pantalla('inicio');
     tornillos.forEach((o, n) => { o.material.opacity = suave(-0.4 + n * 0.02, 0, p) * (1 - suave(0.2, 0.4, p)); });
-    const frenteOla = (p - 1.42) / 0.5; teclas.forEach(k => { const f = (k.x + 1.3) / 2.6 * 0.8 + (k.z - zT) / altoT * 0.2, on = p > 1.42 && p < 2.55 && frenteOla > f; const c2 = on ? NARANJA : k.color; if (k.c !== c2) { k.c = c2; pinta(k, c2); } k.y = on ? Math.max(0, 1 - Math.abs(frenteOla - f) * 7) : 0; }); ponTeclas();
+    const frenteOla = (p - 1.42) / 0.5; teclas.forEach(k => { const f = (k.x + 1.3) / 2.6 * 0.8 + (k.z - zT) / altoT * 0.2, on = p > 1.42 && p < 2.55 && frenteOla > f; const c2 = on ? VIOLETA : k.color; if (k.c !== c2) { k.c = c2; pinta(k, c2); } k.y = on ? Math.max(0, 1 - Math.abs(frenteOla - f) * 7) : 0; }); ponTeclas();
     cam.position.set(0, 0.9, q('d') * (alto > ancho ? 1.12 : 1)); cam.lookAt(0, 0, 0);
   }
   const aplica = () => modo === 'revision' ? revision(pRev) : hero(tHero);
