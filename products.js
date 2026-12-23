@@ -15,7 +15,7 @@
  *  coverPhoto (foto que abre la galería, 1 = la primera), idealFor, fits,
  *  page (carpeta de su página propia), details ([["Dato", "Valor"]]), notes.
  *
- * Versión: 2612231331
+ * Versión: 2612231336
  */
 
 const PRODUCTS = [
@@ -25,7 +25,7 @@ const PRODUCTS = [
     "name": "MacBook Pro 2020 13\"",
     "condition": "Usado",
     "specs": "13\" · Core i7 · 16GB RAM · 512GB SSD",
-    "price": 2699,
+    "price": 2499,
     "originalPrice": 2999,
     "availability": "disponible",
     "icon": "macbook",
@@ -57,7 +57,7 @@ const PRODUCTS = [
     "name": "MacBook Pro 2019 16\"",
     "condition": "Usado",
     "specs": "16\" · Core i7 · 16GB RAM · 512GB SSD",
-    "price": 2599,
+    "price": 2399,
     "originalPrice": 2899,
     "availability": "disponible",
     "icon": "macbook",
