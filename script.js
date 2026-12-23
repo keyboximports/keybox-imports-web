@@ -49,7 +49,7 @@ const CIUDADES = {
   $('#listaMac').innerHTML = macs.map(p => `<article class="mac" id="p-${html(p.id)}">
     <button class="foto" data-ver="${html(p.id)}" aria-label="Ver ${p.photos.length} ${p.photos.length === 1 ? 'foto' : 'fotos'} y detalles de ${html(p.name)}">${foto(p)}${nFotos(p)}</button>
     <h3>${p.page ? `<a href="${html(p.page)}" data-ver="${html(p.id)}">${html(p.name)}</a>` : html(p.name)}</h3><p class="ideal">${html(p.idealFor || p.condition)}</p>
-    <dl>${ficha(p).map(([a, b]) => `<dt>${html(a)}</dt><dd>${html(b)}</dd>`).join('')}</dl>
+    <dl>${[...ficha(p), ...(p.details || []).filter(d => d[0] === 'Incluye')].map(([a, b]) => `<dt>${html(a)}</dt><dd>${html(b)}</dd>`).join('')}</dl>
     <div class="compra">${precio(p)}<div class="acc"><button class="tecla" data-mas="${html(p.id)}">Agregar al pedido</button><a class="tecla wa" href="${html(wa(consulta(p)))}" target="_blank" rel="noopener" aria-label="Consultar ${html(p.name)} por WhatsApp">${icono('wa')}</a></div></div></article>`).join('');
   if (macs.length > 1 && macs.every(p => p.cover && !p.coverFull)) $('#escala').hidden = false;
   if (!macs.length) $('#listaMac').innerHTML = '<p class="nada">Ahora mismo no hay MacBooks publicadas. Escríbenos por WhatsApp y te avisamos cuando lleguen.</p>';

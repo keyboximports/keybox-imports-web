@@ -15,7 +15,7 @@
  *  coverPhoto (foto que abre la galería, 1 = la primera), idealFor, fits,
  *  page (carpeta de su página propia), details ([["Dato", "Valor"]]), notes.
  *
- * Versión: 2612231336
+ * Versión: 2612231715
  */
 
 const PRODUCTS = [
@@ -34,6 +34,7 @@ const PRODUCTS = [
     "idealFor": "Para programar, estudiar y trabajar todos los días",
     "page": "macbook-pro-2020-13/",
     "details": [
+      ["Incluye", "Cargador"],
       ["Resolución", "2560 x 1600, Retina"],
       ["Puertos", "4 USB-C (Thunderbolt 3)"],
       ["Touch ID", "Sí, con Touch Bar"],
@@ -66,6 +67,7 @@ const PRODUCTS = [
     "idealFor": "Para diseño, edición y quien quiere pantalla grande",
     "page": "macbook-pro-2019-16/",
     "details": [
+      ["Incluye", "Cargador"],
       ["Resolución", "3072 x 1920, Retina"],
       ["Puertos", "4 USB-C (Thunderbolt 3)"],
       ["Touch ID", "Sí, con Touch Bar"],
@@ -99,6 +101,7 @@ const PRODUCTS = [
     "idealFor": "Para tareas y uso básico, al menor precio",
     "page": "macbook-air-2017/",
     "details": [
+      ["Incluye", "Cargador"],
       ["Resolución", "1440 x 900"],
       ["Puertos", "2 USB, Thunderbolt 2 y lector SD"],
       ["Touch ID", "No"],
