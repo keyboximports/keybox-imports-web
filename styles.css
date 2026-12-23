@@ -69,7 +69,7 @@ h1 span{display:block;animation:estira 1.5s cubic-bezier(.16,.9,.2,1) backwards}
 h1 span:nth-child(2){animation-delay:.12s}h1 span:nth-child(3){animation-delay:.24s}h1 span:nth-child(4){animation-delay:.36s}
 @keyframes estira{from{font-stretch:62%;letter-spacing:-.045em}}
 .texto p{font-size:clamp(17px,1.45vw,21px);max-width:30em;margin:24px 0 32px;font-weight:450}
-.texto #pista{font-size:16px;margin:26px 0 0;font-weight:500}
+.texto #pista{font-size:16px;margin:16px 0 0;font-weight:500;color:var(--gris)}
 
 /* ---------- catálogo ---------- */
 #macbooks,#accesorios{background:var(--fondo2)}
@@ -155,6 +155,26 @@ dt,dd{padding:9px 0;border-top:1px solid var(--linea)}dt{color:var(--gris);paddi
 #opciones li{display:flex;gap:12px;padding:11px 0;border-top:1px solid var(--linea)}#opciones li svg{color:var(--agua);margin-top:2px}
 .datos h3{margin-bottom:16px}
 
+/* ---------- opiniones ---------- */
+#opiniones{padding-inline:0;overflow:hidden}
+#opiniones>*{margin-inline:max(var(--lado),calc((100vw - 1320px)/2))}
+#oPor{background:linear-gradient(100deg,#a19bff,#6c63ff 45%,#2ec4b6);-webkit-background-clip:text;background-clip:text;color:transparent}
+#opiniones .cabeza h2{max-width:13em}
+#opiniones #citas{--l:max(var(--lado),calc((100vw - 1320px)/2));margin-inline:0;padding-inline:var(--l);scroll-padding-inline:var(--l);display:flex;gap:clamp(28px,5vw,88px);overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior-x:contain}
+#citas::-webkit-scrollbar{display:none}
+#citas figure{flex:0 0 min(84%,920px);scroll-snap-align:start;color:#7f8ca9;transition:color .3s;cursor:pointer}
+#citas figure:last-child{margin-right:max(0px,calc(100vw - 2*var(--l) - 920px))}
+#citas blockquote{margin:0;font-size:clamp(33px,5.200vw,82px);font-weight:800;font-stretch:112%;line-height:1.02;letter-spacing:-.035em;text-wrap:balance}
+#citas figcaption{margin-top:20px;font-size:18px}
+#citas figure.on{color:var(--txt);cursor:default}#citas figure.on figcaption{color:var(--gris)}
+.mando{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:26px 48px;margin-top:clamp(32px,4vw,56px)}
+#nombres{display:flex;flex-wrap:wrap;gap:12px 9px;max-width:760px}
+#nombres .tecla[aria-pressed=true]{--c:var(--boton);--b:var(--boton2)}
+#clientes{margin-top:clamp(48px,6vw,88px)}#clientes h3{margin-bottom:18px}
+.tira{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:8px}
+.tira figure{flex:0 0 clamp(210px,23vw,300px);scroll-snap-align:start}.tira img{width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:18px;background:var(--fondo3)}.tira figcaption{margin-top:10px;color:var(--gris)}
+.aval{display:inline-block;margin-top:28px;padding:4px 0;font-size:17px;text-decoration:underline;text-decoration-color:var(--agua);text-decoration-thickness:2px;text-underline-offset:6px}.aval b{font-weight:800;font-stretch:112%}
+
 /* ---------- garantía ---------- */
 #garantia{display:grid;grid-template-columns:1fr 1.150fr;gap:clamp(36px,4.500vw,64px) clamp(32px,6vw,96px);align-items:start}
 .diez,#meses{grid-column:1/-1}
@@ -219,12 +239,12 @@ dialog[open]{animation:sube .22s cubic-bezier(.2,.8,.2,1)}#pedido[open]{animatio
 @keyframes sube{from{transform:translateY(24px);opacity:0}}@keyframes entra{from{transform:translateX(70px);opacity:0}}
 
 /* ---------- tableta ---------- */
-@media(max-width:1120px){
+@media(max-width:1250px){
   nav{display:none;position:absolute;left:0;right:0;top:100%;flex-direction:column;background:var(--fondo2);padding:10px calc(var(--lado) - 13px) 18px;box-shadow:0 18px 30px rgba(0,0,0,.160)}
   nav.abre{display:flex}nav a{font-size:20px;font-weight:600;padding:13px}
-  .texto{max-width:44%}.texto p{max-width:21em}
   #cab{gap:10px}.marca{margin-right:auto}#menu{display:inline-flex;padding:0 11px}
 }
+@media(max-width:1120px){.texto{max-width:44%}.texto p{max-width:21em}}
 @media(max-width:900px){
   #inicio{--zona:min(108vw,560px);height:auto;min-height:0;display:flex;flex-direction:column}
   #inicio::after{content:"";order:3;flex:none;height:var(--viaje)}
@@ -257,6 +277,7 @@ dialog[open]{animation:sube .22s cubic-bezier(.2,.8,.2,1)}#pedido[open]{animatio
   body{font-size:16px}
   :root{--alto-cab:62px}
   h1 span{display:block;animation:estira 1.5s cubic-bezier(.16,.9,.2,1) backwards}
+  #oEnlace{width:100%}
   #cab .t{display:none}#cab .tecla{padding:0 11px}#cab{gap:9px}.marca span{font-size:16px}.marca b{display:none}
   .grande{width:100%}.mac dl{grid-template-columns:auto 1fr}.mac dl dt:nth-of-type(even){padding-left:0}
   #garantia{grid-template-columns:1fr}#meses{grid-template-columns:repeat(5,1fr);gap:12px 8px}

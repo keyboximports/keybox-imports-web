@@ -141,6 +141,22 @@ const CIUDADES = {
   const porHash = () => { const id = decodeURIComponent(location.hash.slice(1)); if (prod(id) && !dF.open) abreFicha(id); };
   addEventListener('hashchange', porHash);
 
+  /* ---------- opiniones de clientes ---------- */
+  if (typeof OPINIONES === 'object' && OPINIONES.lista.length) {
+    const o = OPINIONES, citas = $('#citas'), noms = $('#nombres'); let cual = -1;
+    $('#oPor').textContent = $('#aPor').textContent = o.recomienda + '%'; $('#oTotal').textContent = $('#aTotal').textContent = o.total; $('#oFecha').textContent = o.fecha; $('#oEnlace').href = o.enlace;
+    citas.innerHTML = o.lista.map((c, i) => `<figure data-i="${i}"><blockquote>«${html(c.texto)}»</blockquote><figcaption>${html(c.nombre)}, ${html(c.cuando)}</figcaption></figure>`).join('');
+    noms.innerHTML = o.lista.map((c, i) => `<button class="tecla clara" data-i="${i}" aria-label="Opinión de ${html(c.nombre)}">${html(c.nombre)}</button>`).join('');
+    const figs = [...citas.children], izq = f => f.offsetLeft - citas.offsetLeft - parseFloat(getComputedStyle(citas).paddingLeft);
+    const marca = n => { if (n === cual) return; cual = n; figs.forEach((f, i) => f.classList.toggle('on', i === n)); [...noms.children].forEach((b, i) => b.setAttribute('aria-pressed', i === n)); };
+    const ir = n => { n = Math.max(0, Math.min(figs.length - 1, n)); citas.scrollTo({ left: izq(figs[n]), behavior: quieto ? 'instant' : 'smooth' }); };
+    const cerca = () => { const x = citas.scrollLeft, fin = x >= citas.scrollWidth - citas.clientWidth - 2; marca(fin ? figs.length - 1 : figs.reduce((m, f, i) => Math.abs(izq(f) - x) < Math.abs(izq(figs[m]) - x) ? i : m, 0)); };
+    citas.addEventListener('scroll', cerca, { passive: true }); marca(0);
+    noms.onclick = citas.onclick = e => { const t = e.target.closest('[data-i]'); if (t) ir(+t.dataset.i); };
+    citas.addEventListener('keydown', e => { const d = { ArrowLeft: -1, ArrowRight: 1 }[e.key]; if (d) { e.preventDefault(); ir(cual + d); } });
+  } else { $('#opiniones').hidden = true; $('.aval').hidden = true; $('#nav a[href="#opiniones"]').hidden = true; }
+  if (typeof CLIENTES === 'object' && CLIENTES.length) { $('#clientes').hidden = false; $('#clientes .tira').innerHTML = CLIENTES.map(c => `<figure><img src="${html(c.foto)}" alt="${html(c.texto || 'Cliente con su equipo')}" loading="lazy">${c.texto ? `<figcaption>${html(c.texto)}</figcaption>` : ''}</figure>`).join(''); }
+
   /* ---------- mapa del Perú hecho de teclas ---------- */
   const PERU = '12-2,12-2,12-4,11-5,11-6 19-1,9-14,7-16,1-1 6-16,0-2 6-17,0-4 5-14,0-18,1-16,0-17,2-15,3-13,4-11,4-12,5-11,5-12,6-11,6-13 21-1,7-15,7-15,8-17,8-17,9-17,10-16,10-15,10-15,10-16,11-14,12-13,13-12,15-10,17-8,19-5,20-4,22-2';
   const L = 15, svg = $('#peru'), centro = ([c, f]) => [c * L + L / 2, f * L + L / 2], tecla = (c, f, cls, extra = '') => `<rect class="${cls}" x="${c * L + 1}" y="${f * L + 1}" width="${L - 2}" height="${L - 2}" rx="3.5" ${extra}/>`;
