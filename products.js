@@ -23,6 +23,11 @@
  *                   y lista aquí sus rutas en el orden deseado. Con 2 o más fotos se
  *                   muestra una galería (miniaturas + flechas) al abrir el detalle.
  *
+ *  cover         -> (opcional) foto con fondo recortado para la tarjeta del catálogo.
+ *                   Si no la pones, se usa la primera foto de "photos".
+ *  idealFor      -> (opcional) una frase corta sobre para quién es el equipo.
+ *  fits          -> (opcional) con qué modelos funciona el accesorio.
+ *
  * Los textos marcados [EDITAR] son de ejemplo y deben ser reemplazados
  * por KEYBOX IMPORTS con información real antes de publicar.
  *
@@ -63,6 +68,8 @@ const PRODUCTS = [
     originalPrice: 2999,
     availability: "disponible",
     icon: "macbook",
+    cover: "assets/portadas/macbook-pro-2020-13.webp",
+    idealFor: "Para programar, estudiar y trabajar todos los días",
     photos: [
       "assets/products/macbook-pro-2020-13-1.webp",
       "assets/products/macbook-pro-2020-13-2.webp",
@@ -83,6 +90,8 @@ const PRODUCTS = [
     originalPrice: 2899,
     availability: "disponible",
     icon: "macbook",
+    cover: "assets/portadas/macbook-pro-2019-16.webp",
+    idealFor: "Para diseño, edición y quien quiere pantalla grande",
     photos: [
       "assets/products/macbook-pro-2019-16-1.webp",
       "assets/products/macbook-pro-2019-16-2.webp",
@@ -104,6 +113,8 @@ const PRODUCTS = [
     originalPrice: 999,
     availability: "disponible",
     icon: "macbook",
+    cover: "assets/portadas/macbook-air-2017.webp",
+    idealFor: "Para clases, Office y navegar, al menor precio",
     photos: [
       "assets/products/macbook-air-2017-1.webp",
       "assets/products/macbook-air-2017-2.webp",
@@ -123,6 +134,8 @@ const PRODUCTS = [
     originalPrice: null,
     availability: "disponible",
     icon: "case",
+    cover: "assets/portadas/funda-macbook-pro-13.webp",
+    fits: "Modelos A1706, A1708, A1989 y A2159",
     photos: [
       "assets/products/funda-macbook-pro-13-1.webp",
       "assets/products/funda-macbook-pro-13-2.webp",
@@ -141,6 +154,8 @@ const PRODUCTS = [
     originalPrice: null,
     availability: "disponible",
     icon: "case",
+    cover: "assets/portadas/funda-macbook-pro-15.webp",
+    fits: "Modelos A1707 y A1990",
     photos: [
       "assets/products/funda-macbook-pro-15-1.webp",
       "assets/products/funda-macbook-pro-15-2.webp",
@@ -159,6 +174,8 @@ const PRODUCTS = [
     originalPrice: null,
     availability: "disponible",
     icon: "charger",
+    cover: "assets/portadas/cargador-usb-c-61w.webp",
+    fits: "MacBook con puerto USB-C",
     photos: [
       "assets/products/cargador-usb-c-61w-1.webp",
       "assets/products/cargador-usb-c-61w-2.webp",
@@ -178,6 +195,8 @@ const PRODUCTS = [
     originalPrice: null,
     availability: "disponible",
     icon: "charger",
+    cover: "assets/portadas/cargador-usb-c-87w.webp",
+    fits: "MacBook Pro con puerto USB-C",
     photos: [
       "assets/products/cargador-usb-c-87w-1.webp",
       "assets/products/cargador-usb-c-87w-2.webp",
@@ -195,6 +214,7 @@ const PRODUCTS = [
     originalPrice: 399,
     availability: "disponible",
     icon: "other",
+    cover: "assets/portadas/teclado-apple.webp",
     photos: [
       "assets/products/teclado-apple-1.webp",
       "assets/products/teclado-apple-2.webp",
