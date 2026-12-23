@@ -51,11 +51,23 @@ nav a:hover{background:rgba(255,255,255,.08)}
 #menu{display:none}
 
 /* ---------- portada ---------- */
-#inicio{position:relative;isolation:isolate;overflow:hidden;background:linear-gradient(180deg,var(--fondo2),var(--fondo));min-height:min(calc(100svh - var(--alto-cab)),860px);display:grid;align-items:center;padding:32px max(var(--lado),calc((100vw - 1320px)/2)) 56px}
-#lienzoHero{position:absolute;z-index:-1;inset:0 0 0 37%;background:radial-gradient(38% 46% at 42% 38%,rgba(108,99,255,.42),transparent),radial-gradient(40% 46% at 66% 64%,rgba(46,196,182,.30),transparent)}
-#lienzoHero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+/* --viaje: distancia de scroll en la que la cámara entra en la pantalla de la laptop */
+#inicio{position:relative;isolation:isolate;--viaje:0px;height:calc(100svh - var(--alto-cab) + var(--viaje));min-height:560px;background:linear-gradient(180deg,var(--fondo2),var(--fondo))}
+.escenario{position:sticky;top:var(--alto-cab);height:calc(100svh - var(--alto-cab));min-height:560px;overflow:hidden;display:grid;align-items:center;padding:24px max(var(--lado),calc((100vw - 1320px)/2)) 40px}
+.viaje #inicio{--viaje:85svh}
+#lienzoHero{position:absolute;z-index:-1;inset:0}
+#lienzoHero::before{content:"";position:absolute;inset:0 0 0 37%;background:radial-gradient(38% 46% at 42% 38%,rgba(108,99,255,.42),transparent),radial-gradient(40% 36% at 66% 62%,rgba(46,196,182,.32),transparent)}
+#lienzoHero img{position:absolute;left:37%;top:0;width:63%;max-width:none;height:100%;object-fit:cover}
+/* titular que aparece dentro de la pantalla y da paso al catálogo */
+.elige{display:none;position:absolute;inset:0;z-index:2;place-content:center;text-align:center;font-weight:900;font-size:clamp(50px,11.500vw,196px);line-height:.86;letter-spacing:-.05em;font-stretch:calc(62% + 63%*var(--e,0));opacity:var(--e,0);pointer-events:none;background:linear-gradient(100deg,#a19bff,#6c63ff 45%,#2ec4b6);-webkit-background-clip:text;background-clip:text;color:transparent}
+.viaje .elige{display:grid}
+.viaje #macbooks{padding-top:clamp(28px,3vw,48px)}
 canvas.escena{position:absolute;inset:0;width:100%;height:100%;display:block}
 .texto{max-width:min(620px,47%)}
+.viaje .texto{opacity:calc(1 - var(--d,0)*3.2);transform:translateY(calc(var(--d,0)*-110px))}
+h1 span{display:block;animation:estira 1.5s cubic-bezier(.16,.9,.2,1) backwards}
+h1 span:nth-child(2){animation-delay:.12s}h1 span:nth-child(3){animation-delay:.24s}h1 span:nth-child(4){animation-delay:.36s}
+@keyframes estira{from{font-stretch:62%;letter-spacing:-.045em}}
 .texto p{font-size:clamp(17px,1.45vw,21px);max-width:30em;margin:24px 0 32px;font-weight:450}
 .texto #pista{font-size:16px;margin:26px 0 0;font-weight:500}
 
@@ -65,7 +77,19 @@ canvas.escena{position:absolute;inset:0;width:100%;height:100%;display:block}
 .cabeza p{max-width:29em;color:var(--gris)}
 #listaMac{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 clamp(18px,2.200vw,32px)}
 .mac{display:grid;grid-row:span 5;grid-template-rows:subgrid;row-gap:0;margin-bottom:40px}
-.foto{position:relative;display:block;width:100%;padding:0;border:0;border-radius:20px;overflow:hidden;background:radial-gradient(75% 70% at 50% 62%,#4a5680,#232d43);cursor:pointer;font:inherit;color:inherit}
+.foto{position:relative;display:block;width:100%;padding:0;border:0;border-radius:20px;overflow:hidden;background:radial-gradient(75% 70% at var(--mx,50%) var(--my,62%),#53609140,transparent),radial-gradient(75% 70% at 50% 62%,#4a5680,#232d43);cursor:pointer;font:inherit;color:inherit}
+.foto::after{content:"";position:absolute;inset:0;border-radius:inherit;padding:2px;background:radial-gradient(240px circle at var(--mx,50%) var(--my,0%),#a19bff,rgba(46,196,182,.55) 45%,transparent 75%);-webkit-mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0);mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0);opacity:0;transition:opacity .25s;pointer-events:none}
+.foto:hover::after,.foto:focus-visible::after{opacity:1}
+.foto img{transition:transform .5s cubic-bezier(.2,.8,.2,1)}
+@media(hover:hover){.mac .foto:hover img{transform:scale(1.055)}.ac .foto:hover img{transform:scale(1.08) rotate(-2deg)}}
+.mac .foto img{transform-origin:50% 100%}
+.vuela{position:fixed;z-index:70;object-fit:contain;pointer-events:none;margin:0}
+#verPedido.golpe{animation:golpe .32s}@keyframes golpe{40%{transform:translateY(3px) scale(.95);box-shadow:0 0 0 var(--b)}}
+/* la foto de la tarjeta se transforma en la galería de la ficha */
+::view-transition-group(producto){animation-duration:.42s;animation-timing-function:cubic-bezier(.3,.9,.2,1)}
+::view-transition-old(producto),::view-transition-new(producto){height:100%;width:100%;object-fit:cover}
+::view-transition-old(root),::view-transition-new(root){animation-duration:.25s}
+.morfa dialog[open]{animation:none}
 .mac .foto{aspect-ratio:4/3}
 .mac .foto img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 100%}
 .foto img.entera{object-fit:cover}
@@ -132,9 +156,14 @@ dt,dd{padding:9px 0;border-top:1px solid var(--linea)}dt{color:var(--gris);paddi
 .datos h3{margin-bottom:16px}
 
 /* ---------- garantía ---------- */
-#garantia{display:grid;grid-template-columns:1.250fr 1fr 1.150fr;gap:clamp(32px,4.500vw,72px);align-items:start}
-.diez strong{display:block;font-weight:900;font-stretch:125%;font-size:clamp(56px,6.700vw,104px);line-height:.88;letter-spacing:-.045em}
-.diez h2{font-size:clamp(23px,2.200vw,32px);margin-top:14px}
+#garantia{display:grid;grid-template-columns:1fr 1.150fr;gap:clamp(36px,4.500vw,64px) clamp(32px,6vw,96px);align-items:start}
+.diez,#meses{grid-column:1/-1}
+.diez h2{font-weight:900;font-stretch:125%;font-size:clamp(36px,7.300vw,118px);line-height:.92;letter-spacing:-.045em}
+#garantia .diez p{font-size:clamp(18px,1.700vw,24px);margin-top:18px}.diez strong{color:var(--txt);white-space:nowrap}
+#meses{display:grid;grid-template-columns:repeat(10,1fr);gap:clamp(6px,.900vw,14px);user-select:none;-webkit-user-select:none}
+#meses i{--m:color-mix(in oklab,#5a51ee,#14756b calc(var(--n)*11.100%));display:flex;flex-direction:column;justify-content:space-between;aspect-ratio:1/1.080;padding:10% 12%;border-radius:clamp(9px,1.300vw,20px);background:var(--m);box-shadow:0 clamp(4px,.600vw,9px) 0 color-mix(in oklab,var(--m),#000 45%);font-style:normal;color:#fff;cursor:pointer;transition:transform .09s,box-shadow .09s}
+#meses b{font-weight:800;font-stretch:112%;font-size:clamp(20px,2.900vw,46px);line-height:1;letter-spacing:-.03em}#meses span{font-size:clamp(13px,1.150vw,17px);font-weight:600}
+#meses i:active,#meses i.on{transform:translateY(clamp(3px,.500vw,7px));box-shadow:0 1px 0 color-mix(in oklab,var(--m),#000 45%)}
 #garantia h3{margin-bottom:10px}#garantia p{color:var(--gris)}
 #garantia ul{list-style:none;padding:0;margin-top:12px}#garantia li{padding:9px 0;border-top:1px solid var(--linea);font-weight:600}
 .redes a{display:flex;justify-content:space-between;gap:14px;padding:12px 0;border-top:1px solid var(--linea);text-decoration:none}.redes p{margin-bottom:14px}
@@ -193,15 +222,23 @@ dialog[open]{animation:sube .22s cubic-bezier(.2,.8,.2,1)}#pedido[open]{animatio
 @media(max-width:1120px){
   nav{display:none;position:absolute;left:0;right:0;top:100%;flex-direction:column;background:var(--fondo2);padding:10px calc(var(--lado) - 13px) 18px;box-shadow:0 18px 30px rgba(0,0,0,.160)}
   nav.abre{display:flex}nav a{font-size:20px;font-weight:600;padding:13px}
+  .texto{max-width:44%}.texto p{max-width:21em}
   #cab{gap:10px}.marca{margin-right:auto}#menu{display:inline-flex;padding:0 11px}
-  #garantia{grid-template-columns:1fr 1fr}.diez{grid-column:1/-1}
 }
 @media(max-width:900px){
-  #inicio{min-height:0;padding:26px var(--lado) 0;display:flex;flex-direction:column;align-items:stretch}
-  .texto{max-width:38em}.texto p{margin:16px 0 24px}
-  #lienzoHero{position:relative;inset:auto;order:2;margin:4px calc(var(--lado)*-1) 0;height:min(108vw,560px)}
+  #inicio{--zona:min(108vw,560px);height:auto;min-height:0;display:flex;flex-direction:column}
+  #inicio::after{content:"";order:3;flex:none;height:var(--viaje)}
+  .viaje #inicio{--viaje:60svh}
+  .escenario{display:contents}
+  .texto,.viaje .texto{max-width:38em;padding:26px var(--lado) 0;opacity:1;transform:none}.texto p{margin:16px 0 24px}
+  #lienzoHero{position:relative;z-index:0;inset:auto;order:2;height:var(--zona);overflow:hidden;margin-top:4px}
+  .viaje #lienzoHero{position:sticky;top:var(--alto-cab);height:calc(100svh - var(--alto-cab))}
+  #lienzoHero::before{inset:0 0 auto;height:var(--zona)}
+  #lienzoHero img{left:0;width:100%;height:var(--zona)}
   .texto #pista{display:none}
+  .elige{font-size:min(21.500vw,170px)}
   #listaMac{grid-template-columns:1fr;gap:0}.mac{display:block;margin-bottom:48px}.mac:last-child{margin-bottom:0}.mac .foto{aspect-ratio:4/3}
+  h1 span{display:inline;animation:none}
   .mac dl{grid-template-columns:auto 1fr auto 1fr}.mac dl dt:nth-of-type(even){padding-left:18px}
   .compra{margin-top:0}
   #revision{display:block;padding:0;background:var(--fondo)}
@@ -219,9 +256,10 @@ dialog[open]{animation:sube .22s cubic-bezier(.2,.8,.2,1)}#pedido[open]{animatio
 @media(max-width:560px){
   body{font-size:16px}
   :root{--alto-cab:62px}
+  h1 span{display:block;animation:estira 1.5s cubic-bezier(.16,.9,.2,1) backwards}
   #cab .t{display:none}#cab .tecla{padding:0 11px}#cab{gap:9px}.marca span{font-size:16px}.marca b{display:none}
   .grande{width:100%}.mac dl{grid-template-columns:auto 1fr}.mac dl dt:nth-of-type(even){padding-left:0}
-  #garantia{grid-template-columns:1fr}
+  #garantia{grid-template-columns:1fr}#meses{grid-template-columns:repeat(5,1fr);gap:12px 8px}
   #listaAcc{grid-template-columns:1fr 1fr;gap:30px 14px}.ac .pie .tecla{padding:0 13px}.ac h3{font-size:17px}
   .ac:last-child:nth-child(odd){grid-column:span 2}.ac:last-child:nth-child(odd) .foto{aspect-ratio:2/1}
   #opciones li{font-size:16px}footer .lema{flex-basis:100%}

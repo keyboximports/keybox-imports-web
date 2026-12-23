@@ -72,21 +72,29 @@ const CIUDADES = {
   document.head.append(ld);
 
   /* ---------- ficha del producto ---------- */
-  const dF = $('#ficha'), dP = $('#pedido'), fotos = $('#fotos'); let actual = 0;
+  const raiz = document.documentElement, dF = $('#ficha'), dP = $('#pedido'), fotos = $('#fotos'); let actual = 0;
   const irFoto = (n, suave = true) => { const f = fotos.children[n]; if (f) fotos.scrollTo({ left: f.offsetLeft - fotos.offsetLeft, behavior: suave && !quieto ? 'smooth' : 'instant' }); };
   const marcaFoto = () => { actual = Math.round(fotos.scrollLeft / Math.max(1, fotos.clientWidth)); [...$('#minis').children].forEach((b, i) => b.classList.toggle('on', i === actual)); $('#fAnt').disabled = actual <= 0; $('#fSig').disabled = actual >= fotos.children.length - 1; };
   const quieto = matchMedia('(prefers-reduced-motion:reduce)').matches;
   const hash = h => { try { history.replaceState(null, '', h || location.pathname + location.search); } catch { /* sin historial */ } };
-  function abreFicha(id) {
-    const p = prod(id); if (!p) return; const esMac = p.category === 'macbooks';
-    fotos.innerHTML = p.photos.map((f, i) => `<figure><img src="${html(f)}" alt="${html(p.name)}, foto ${i + 1} de ${p.photos.length}" ${i ? 'loading="lazy"' : ''}></figure>`).join('') || `<figure>${foto(p)}</figure>`;
+  function abreFicha(id, desde) {
+    const p = prod(id); if (!p) return;
+    if (desde && document.startViewTransition && !quieto) {
+      const g = $('.galeria'); raiz.classList.add('morfa'); desde.style.viewTransitionName = 'producto';
+      const v = document.startViewTransition(() => { desde.style.viewTransitionName = ''; g.style.viewTransitionName = 'producto'; llenaFicha(p); });
+      v.finished.finally(() => { g.style.viewTransitionName = ''; raiz.classList.remove('morfa'); });
+    } else llenaFicha(p);
+  }
+  function llenaFicha(p) {
+    const id = p.id, inicial = Math.min(p.photos.length, Math.max(1, p.coverPhoto || 1)) - 1, esMac = p.category === 'macbooks';
+    fotos.innerHTML = p.photos.map((f, i) => `<figure><img src="${html(f)}" alt="${html(p.name)}, foto ${i + 1} de ${p.photos.length}" ${i === inicial ? '' : 'loading="lazy"'}></figure>`).join('') || `<figure>${foto(p)}</figure>`;
     $('#minis').innerHTML = p.photos.map((f, i) => `<button data-n="${i}" aria-label="Ver foto ${i + 1}"><img src="${html(f)}" alt="" loading="lazy"></button>`).join(''); $('#fAnt').hidden = $('#fSig').hidden = $('#minis').hidden = p.photos.length < 2;
     $('#fInfo').innerHTML = `<h2 id="fNombre">${html(p.name)}</h2><p class="ideal">${html(p.idealFor || p.specs)}</p>
       <dl><dt>Condición</dt><dd>${html(p.condition)}</dd>${(esMac ? ficha(p) : p.fits ? [['Compatible con', p.fits]] : []).map(([a, b]) => `<dt>${a}</dt><dd>${html(b)}</dd>`).join('')}<dt>Stock</dt><dd>${stock(p)}</dd></dl>
       ${precio(p)}<div class="acc"><button class="tecla grande" data-mas="${html(p.id)}">Agregar al pedido</button><a class="tecla wa grande" href="${html(wa(consulta(p)))}" target="_blank" rel="noopener">${icono('wa')}Consultar por WhatsApp</a></div>
       <ul class="notas">${(esMac ? ['10 meses de garantía', 'Revisada y libre de cuentas de iCloud', 'Video en HD antes de que decidas'] : p.category === 'fundas' ? ['El modelo de tu MacBook está grabado en su base', 'Confirmamos compatibilidad por WhatsApp'] : ['Confirmamos compatibilidad por WhatsApp']).map(t => `<li>${icono('ok')}${t}</li>`).join('')}</ul>
       <button class="copia" data-copia="${html(p.id)}">Copiar enlace de este producto</button>`;
-    dF.showModal(); dF.querySelector('.hoja').scrollTop = 0; $('#fInfo').scrollTop = 0; irFoto(0, false); marcaFoto(); hash('#' + id);
+    dF.showModal(); dF.querySelector('.hoja').scrollTop = 0; $('#fInfo').scrollTop = 0; irFoto(inicial, false); marcaFoto(); hash('#' + id);
   }
   fotos.addEventListener('scroll', marcaFoto, { passive: true });
   fotos.addEventListener('keydown', e => { const d = { ArrowLeft: -1, ArrowRight: 1 }[e.key]; if (d) { e.preventDefault(); irFoto(actual + d); } });
@@ -116,10 +124,20 @@ const CIUDADES = {
   $('#verPedido').onclick = () => { pintaPedido(); dP.showModal(); };
   document.addEventListener('click', e => {
     const t = e.target.closest('[data-mas],[data-menos],[data-sube],[data-ver],[data-copia]'); if (!t) return; const d = t.dataset;
-    if (d.ver) abreFicha(d.ver);
+    if (d.ver) abreFicha(d.ver, t);
     else if (d.copia) { const u = NEGOCIO.sitio + '#' + d.copia; navigator.clipboard?.writeText(u).then(() => avisa('Enlace copiado'), () => avisa(u)); }
-    else { const id = d.mas || d.sube || d.menos; ped[id] = Math.min(9, (ped[id] || 0) + (d.menos ? -1 : 1)); if (ped[id] < 1) delete ped[id]; pintaPedido(); if (d.mas) avisa(`${prod(id).name} está en tu pedido`); else ($(`#pLista [data-${d.menos ? 'menos' : 'sube'}="${CSS.escape(id)}"]`) || $('#pedido .cerrar')).focus(); }
+    else { const id = d.mas || d.sube || d.menos; ped[id] = Math.min(9, (ped[id] || 0) + (d.menos ? -1 : 1)); if (ped[id] < 1) delete ped[id]; pintaPedido(); if (d.mas) { vuela(prod(id), t); avisa(`${prod(id).name} está en tu pedido`); } else ($(`#pLista [data-${d.menos ? 'menos' : 'sube'}="${CSS.escape(id)}"]`) || $('#pedido .cerrar')).focus(); }
   });
+  // la foto del producto vuela hasta el botón Pedido
+  function vuela(p, boton) {
+    const caja = boton.closest('.mac,.ac')?.querySelector('.foto img') || fotos, meta = $('#verPedido'), src = p.cover || p.photos[0]; if (quieto || !src || !caja.animate) return;
+    const a = caja.getBoundingClientRect(), b = meta.getBoundingClientRect(), w = Math.min(a.width, 260), h = w * 0.75, x0 = a.left + a.width / 2, y0 = Math.min(innerHeight - 90, Math.max(110, a.top + a.height / 2)), x1 = b.left + b.width / 2, y1 = b.top + b.height / 2;
+    const i = Object.assign(new Image(), { src, alt: '', className: 'vuela' }); Object.assign(i.style, { width: w + 'px', height: h + 'px', left: -w / 2 + 'px', top: -h / 2 + 'px' }); (document.querySelector('dialog[open]') || document.body).append(i);
+    const k = Array.from({ length: 13 }, (_, n) => { const u = n / 12, q = u * u * (3 - 2 * u); return { transform: `translate(${x0 + (x1 - x0) * q}px,${y0 + (y1 - y0) * q - Math.sin(u * Math.PI) * 70}px) scale(${1 - 0.86 * q}) rotate(${-14 * Math.sin(u * Math.PI)}deg)`, opacity: u > 0.9 ? 0.2 : 1 }; });
+    i.animate(k, { duration: 620, easing: 'linear' }).finished.finally(() => { i.remove(); meta.classList.remove('golpe'); void meta.offsetWidth; meta.classList.add('golpe'); });
+  }
+  // el borde iluminado de cada foto sigue al puntero
+  addEventListener('pointermove', e => { const f = e.pointerType === 'mouse' && e.target.closest?.('.foto'); if (f) { const q = f.getBoundingClientRect(); f.style.setProperty('--mx', e.clientX - q.left + 'px'); f.style.setProperty('--my', e.clientY - q.top + 'px'); } }, { passive: true });
   const porHash = () => { const id = decodeURIComponent(location.hash.slice(1)); if (prod(id) && !dF.open) abreFicha(id); };
   addEventListener('hashchange', porHash);
 
@@ -155,7 +173,14 @@ const CIUDADES = {
     if (dias.includes(d) && h < abre) return `Hoy abrimos a las ${hora(abre)}`;
     let k = 1; while (!dias.includes((d + k) % 7)) k++; return `Cerrado. Abrimos ${k === 1 ? 'mañana' : 'el ' + DIAS[(d + k) % 7]} a las ${hora(abre)}`;
   }
-  window.KBX = { estado }; $('#estado').textContent = estado(); setInterval(() => { $('#estado').textContent = estado(); }, 6e4);
+  // garantía: diez teclas, una por mes, contadas desde hoy en Lima
+  const MESES = ['enero', 'febrero', 'marzo', 'abril', 'mayo', 'junio', 'julio', 'agosto', 'septiembre', 'octubre', 'noviembre', 'diciembre'];
+  function garantia(ahora = new Date(), n = 10) {
+    const l = new Date(ahora.getTime() - 5 * 36e5), a = l.getUTCFullYear(), m = l.getUTCMonth(), ult = new Date(Date.UTC(a, m + n + 1, 0)).getUTCDate(), f = new Date(Date.UTC(a, m + n, Math.min(l.getUTCDate(), ult)));
+    return { hasta: `${f.getUTCDate()} de ${MESES[f.getUTCMonth()]} de ${f.getUTCFullYear()}`, meses: Array.from({ length: n }, (_, i) => MESES[(m + i + 1) % 12].slice(0, 3)) };
+  }
+  const gar = garantia(); $('#hasta').textContent = gar.hasta; $('#meses').innerHTML = gar.meses.map((m, i) => `<i style="--n:${i}"><b>${i + 1}</b><span>${m}</span></i>`).join('');
+  window.KBX = { estado, garantia }; $('#estado').textContent = estado(); setInterval(() => { $('#estado').textContent = estado(); }, 6e4);
   $('#anio').textContent = new Date().getFullYear();
 
   /* ---------- cabecera, menú y teclas del final ---------- */
@@ -163,14 +188,23 @@ const CIUDADES = {
   menu.onclick = () => menu.setAttribute('aria-expanded', nav.classList.toggle('abre')); nav.onclick = cierraMenu;
   addEventListener('keydown', e => { if (e.key === 'Escape') cierraMenu(); });
     const hunde = i => { i.classList.add('on'); setTimeout(() => i.classList.remove('on'), 170); };
-  $('#letras').onpointerdown = e => { const i = e.target.closest('i'); if (i) hunde(i); };
+  for (const s of ['#letras', '#meses']) $(s).onpointerdown = e => { const i = e.target.closest('i'); if (i) hunde(i); };
+  if (!quieto) { const obsMes = new IntersectionObserver(([e]) => { if (e.isIntersecting) { obsMes.disconnect(); [...$('#meses').children].forEach((i, n) => setTimeout(hunde, 90 * n, i)); } }, { threshold: 0.6 }); obsMes.observe($('#meses')); }
 
   /* ---------- 3D ---------- */
-  const raiz = document.documentElement, hHero = $('#lienzoHero'), hRev = $('#lienzoRev'), pasos = $$('.paso'), visor = $('.visor');
-  const alta = () => hHero.clientHeight / hHero.clientWidth > 0.9, imagen = n => `assets/${n}${alta() ? '-cel' : ''}.webp`;
+  const inicioS = $('#inicio'), hHero = $('#lienzoHero'), hRev = $('#lienzoRev'), pasos = $$('.paso'), visor = $('.visor');
+  // zona donde se encuadra la caja: a la derecha del texto, o debajo de él en pantallas angostas
+  const zona = () => { const w = hHero.clientWidth, h = hHero.clientHeight; return innerWidth <= 900 ? { x: 0, y: 0, w, h: Math.min(w * 1.08, 560), vert: true } : { x: w * 0.37, y: 0, w: w * 0.63, h }; };
+  const alta = () => innerWidth <= 900, imagen = n => `assets/${n}${alta() ? '-cel' : ''}.webp`;
   let puede = !navigator.connection?.saveData; if (puede) try { puede = !!document.createElement('canvas').getContext('webgl2'); } catch { puede = false; }
+  if (puede && !quieto) raiz.classList.add('viaje');
+  // cuánto se ha bajado mientras la portada está fija: 0 al empezar, 1 cuando la pantalla llena todo
+  const baja = () => {
+    if (!raiz.classList.contains('viaje')) return 0; const fijo = innerWidth <= 900 ? hHero : $('.escenario'), largo = inicioS.offsetHeight - fijo.offsetHeight - (innerWidth <= 900 ? $('.texto').offsetHeight + 4 : 0);
+    return Math.min(1, Math.max(0, 1 - (inicioS.getBoundingClientRect().bottom - fijo.getBoundingClientRect().bottom) / Math.max(1, largo)));
+  };
   const img = new Image(); img.alt = ''; img.decoding = 'async'; img.src = imagen(puede && !quieto ? 'caja-cerrada' : 'caja-abierta'); hHero.append(img);
-  const plano = () => { raiz.classList.add('sin3d'); hHero.querySelector('canvas')?.remove(); if (!img.isConnected) hHero.append(img); img.src = imagen('caja-abierta'); };
+  const plano = () => { raiz.classList.add('sin3d'); raiz.classList.remove('viaje'); hHero.querySelector('canvas')?.remove(); if (!img.isConnected) hHero.append(img); img.src = imagen('caja-abierta'); };
 
   // qué paso de la revisión está frente a la persona: 0 a 3, con decimales
   const avance = () => {
@@ -183,23 +217,30 @@ const CIUDADES = {
   async function tresD() {
     const { crearEscena } = await import('./js/escena.js'), movil = innerWidth <= 900, cv = document.createElement('canvas'); cv.className = 'escena'; cv.setAttribute('aria-hidden', 'true');
     const e = crearEscena(cv, { movil }); await Promise.race([document.fonts.load('800 40px Archivo').then(() => document.fonts.load('500 20px Archivo')), new Promise(r => setTimeout(r, 1500))]).catch(() => {});
-    let sitio = null, t = quieto ? 1 : 0, inicio = 0, pedido = 0, p = 0, tope = movil ? 1.1e6 : 2.4e6, muestras = [], ult = 0; const DUR = 3400, ve = { hero: true, rev: false };
-    const mide = () => e.tamano(sitio.clientWidth, sitio.clientHeight, 0, 0, tope);
+    let d = 0, vida = 1, ant = 0, sitio = null, t = quieto ? 1 : 0, inicio = 0, pedido = 0, p = 0, tope = movil ? 1.1e6 : 2.4e6, muestras = [], ult = 0; const DUR = 3400, ve = { hero: true, rev: false };
+    const mide = () => { e.tamano(sitio.clientWidth, sitio.clientHeight, sitio === hHero ? zona() : null, tope); e.dibuja(); };
     const pide = () => { if (!pedido) pedido = requestAnimationFrame(cuadro); };
-    const lugar = s => { if (s === sitio) return; sitio = s; s.append(cv); if (s === hHero) e.hero(t); else e.revision(p = quieto ? Math.round(avance()) : avance()); mide(); };
+    const lugar = s => { if (s === sitio) return; sitio = s; s.append(cv); if (s === hHero) e.hero(t, d = baja()); else e.revision(p = quieto ? Math.round(avance()) : avance()); mide(); };
     function cuadro(ms) {
-      pedido = 0; if (document.hidden || (!ve.hero && !ve.rev)) { ult = 0; return; } let sigue = false;
-      if (sitio === hHero) { if (t < 1) { inicio ||= ms - t * DUR; t = Math.min(1, (ms - inicio) / DUR); e.hero(t); sigue = true; if (t === 1 && matchMedia('(hover:hover) and (pointer:fine)').matches) $('#pista').hidden = false; } sigue = e.paso() || sigue; }
+      pedido = 0; if (document.hidden || (!ve.hero && !ve.rev)) { ult = ant = 0; return; } let sigue = false;
+      const dt = Math.min(60, ms - (ant || ms)); ant = ms;
+      if (sitio === hHero) {
+        const m = baja(); d += (m - d) * 0.2; if (Math.abs(m - d) < 0.0015) d = m; else sigue = true; inicioS.style.setProperty('--d', d.toFixed(4)); inicioS.style.setProperty('--e', Math.min(1, Math.max(0, (d - 0.74) / 0.26)).toFixed(3));
+        if (t < 1) { inicio ||= ms - t * DUR; if (m > 0.02) inicio -= dt * 2; t = Math.min(1, (ms - inicio) / DUR); sigue = true; if (t === 1 && matchMedia('(hover:hover) and (pointer:fine)').matches) $('#pista').hidden = false; }
+        // las teclas flotan mientras hay actividad y se van quedando quietas
+        if (!quieto && t > 0.6) { vida = Math.max(0, vida - dt / 9000); e.flota(dt, vida); if (vida > 0.02 && d < 0.95) sigue = true; }
+        e.hero(t, d); sigue = e.paso() || sigue;
+      }
       else { const m = quieto ? Math.round(avance()) : avance(); p += (m - p) * (quieto ? 1 : 0.16); if (Math.abs(m - p) < 0.002) p = m; else sigue = true; e.revision(p); marcaPaso(p); sigue = e.paso() || sigue; }
       e.dibuja();
       // si la computadora va lenta, se dibuja con menos puntos para que siga fluido
-      if (sigue && ult) { muestras.push(ms - ult); if (muestras.length === 24) { const med = muestras.sort((a, b) => a - b)[12]; if (med > 27 && tope > 5e5) { tope *= 0.5; mide(); } muestras = []; } } ult = sigue ? ms : 0; if (sigue) pide();
+      if (sigue && ult) { muestras.push(ms - ult); if (muestras.length === 24) { const med = muestras.sort((a, b) => a - b)[12]; if (med > 27 && tope > 5e5) { tope *= 0.5; mide(); } muestras = []; } } ult = sigue ? ms : 0; if (sigue) pide(); else ant = 0;
     }
     lugar(hHero); e.fuentes(); e.dibuja(); img.remove(); setTimeout(pide, 250);
     const obs = new IntersectionObserver(es => { for (const x of es) ve[x.target === hHero ? 'hero' : 'rev'] = x.isIntersecting; if (ve.rev) lugar(hRev); else if (ve.hero) { inicio = 0; lugar(hHero); } pide(); }, { rootMargin: '80px' }); obs.observe(hHero); obs.observe(hRev);
     const medidas = new ResizeObserver(() => { if (sitio.clientWidth) { mide(); pide(); } }); medidas.observe(hHero); medidas.observe(hRev);
-    addEventListener('scroll', () => { if (ve.rev) pide(); }, { passive: true }); document.addEventListener('visibilitychange', () => { inicio = 0; pide(); });
-    if (!quieto && matchMedia('(hover:hover)').matches) addEventListener('pointermove', x => { if (ve.hero || ve.rev) { e.apunta(x.clientX / innerWidth * 2 - 1, x.clientY / innerHeight * 2 - 1); pide(); } }, { passive: true });
+    addEventListener('scroll', () => { vida = 1; if (ve.rev || ve.hero) pide(); }, { passive: true }); document.addEventListener('visibilitychange', () => { inicio = 0; pide(); });
+    if (!quieto && matchMedia('(hover:hover)').matches) addEventListener('pointermove', x => { if (ve.hero || ve.rev) { vida = Math.min(1, vida + 0.03); e.apunta(x.clientX / innerWidth * 2 - 1, x.clientY / innerHeight * 2 - 1); pide(); } }, { passive: true });
     addEventListener('keydown', x => {
       if (!ve.hero || sitio !== hHero || t < 1 || document.querySelector('dialog[open]') || x.ctrlKey || x.metaKey || x.altKey || /^(INPUT|SELECT|TEXTAREA)$/.test(x.target.tagName)) return;
       if (x.key === ' ' && (!teclado || x.target !== document.body)) return; if (x.key.length === 1 || x.key === 'Backspace' || x.key === 'Escape') { if (x.key === ' ' || x.key === "'" || x.key === '/') x.preventDefault(); teclado = e.escribe(x.key) || ''; pide(); }

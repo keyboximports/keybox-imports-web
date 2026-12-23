@@ -25,6 +25,7 @@
  *
  *  cover         -> (opcional) foto con fondo recortado para la tarjeta del catálogo.
  *                   Si no la pones, se usa la primera foto de "photos".
+ *  coverPhoto    -> (opcional) número de la foto con la que se abre la galería (1 = la primera).
  *  idealFor      -> (opcional) una frase corta sobre para quién es el equipo.
  *  fits          -> (opcional) con qué modelos funciona el accesorio.
  *
@@ -69,6 +70,7 @@ const PRODUCTS = [
     availability: "disponible",
     icon: "macbook",
     cover: "assets/portadas/macbook-pro-2020-13.webp",
+    coverPhoto: 2,
     idealFor: "Para programar, estudiar y trabajar todos los días",
     photos: [
       "assets/products/macbook-pro-2020-13-1.webp",
@@ -91,6 +93,7 @@ const PRODUCTS = [
     availability: "disponible",
     icon: "macbook",
     cover: "assets/portadas/macbook-pro-2019-16.webp",
+    coverPhoto: 2,
     idealFor: "Para diseño, edición y quien quiere pantalla grande",
     photos: [
       "assets/products/macbook-pro-2019-16-1.webp",
@@ -114,6 +117,7 @@ const PRODUCTS = [
     availability: "disponible",
     icon: "macbook",
     cover: "assets/portadas/macbook-air-2017.webp",
+    coverPhoto: 2,
     idealFor: "Para clases, Office y navegar, al menor precio",
     photos: [
       "assets/products/macbook-air-2017-1.webp",
@@ -175,6 +179,7 @@ const PRODUCTS = [
     availability: "disponible",
     icon: "charger",
     cover: "assets/portadas/cargador-usb-c-61w.webp",
+    coverPhoto: 3,
     fits: "MacBook con puerto USB-C",
     photos: [
       "assets/products/cargador-usb-c-61w-1.webp",
@@ -196,6 +201,7 @@ const PRODUCTS = [
     availability: "disponible",
     icon: "charger",
     cover: "assets/portadas/cargador-usb-c-87w.webp",
+    coverPhoto: 3,
     fits: "MacBook Pro con puerto USB-C",
     photos: [
       "assets/products/cargador-usb-c-87w-1.webp",

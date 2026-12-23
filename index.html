@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>KEYBOX IMPORTS: MacBooks revisadas</title>
-<meta name="claude:search" content="Tienda de KEYBOX IMPORTS, importadora de MacBook usadas en Lima, Perú. Una caja se abre en 3D, se ve el catálogo con fotos reales y precios en soles, se arma un pedido y se envía por WhatsApp. Incluye la revisión de cada equipo animada al bajar, un mapa del Perú hecho de teclas para los envíos y el horario del local. Azul marino oscuro con luz violeta y turquesa.">
+<meta name="claude:search" content="Tienda de KEYBOX IMPORTS, importadora de MacBook usadas en Lima, Perú. Una caja se abre en 3D y suelta teclas que flotan; al bajar, la cámara entra en la pantalla de la laptop y llega al catálogo con fotos reales y precios en soles. Se arma un pedido y se envía por WhatsApp. Incluye la revisión animada de cada equipo, un mapa del Perú hecho de teclas y la garantía mes a mes. Azul marino oscuro con luz violeta y turquesa.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="description" content="MacBook Pro y MacBook Air usadas, originales y revisadas una por una. 10 meses de garantía, envíos a todo el Perú y atención directa por WhatsApp.">
 <link rel="canonical" href="https://keyboximports.github.io/keybox-imports-web/">
@@ -13,14 +13,14 @@
 <meta property="og:url" content="https://keyboximports.github.io/keybox-imports-web/">
 <meta property="og:title" content="KEYBOX IMPORTS: MacBooks importadas, revisadas una por una">
 <meta property="og:description" content="MacBook Pro y Air usadas en excelente estado, con 10 meses de garantía y envíos a todo el Perú. Consulta por WhatsApp.">
-<meta property="og:image" content="https://keyboximports.github.io/keybox-imports-web/assets/og-cover.jpg?v=3">
+<meta property="og:image" content="https://keyboximports.github.io/keybox-imports-web/assets/og-cover.jpg?v=4">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png">
 <link rel="apple-touch-icon" sizes="180x180" href="assets/favicon-180.png">
 <link rel="preload" href="fuentes/archivo.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="styles.css?v=21">
+<link rel="stylesheet" href="styles.css?v=22">
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"ComputerStore","name":"KEYBOX IMPORTS","url":"https://keyboximports.github.io/keybox-imports-web/","image":"https://keyboximports.github.io/keybox-imports-web/assets/og-cover.jpg","telephone":"+51993807070","address":{"@type":"PostalAddress","streetAddress":"Av. Lima 1048, José Gálvez","addressLocality":"Villa María del Triunfo","addressRegion":"Lima","addressCountry":"PE"},"openingHoursSpecification":{"@type":"OpeningHoursSpecification","dayOfWeek":["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"],"opens":"11:00","closes":"17:00"},"sameAs":["https://www.facebook.com/KeyBoxImports","https://www.instagram.com/keyboximports","https://www.tiktok.com/@keyboximports"]}
 </script>
@@ -50,11 +50,11 @@
 </header>
 
 <main>
-<section id="inicio">
-  <div id="lienzoHero"></div>
-  <noscript><style>#lienzoHero{background:url(assets/caja-abierta.webp) center/cover}</style></noscript>
+<section id="inicio"><div class="escenario">
+  <div id="lienzoHero"><div class="elige" aria-hidden="true"><span>Elige</span><span>la tuya</span></div></div>
+  <noscript><style>#lienzoHero{background:url(assets/caja-abierta.webp) 100% 50%/auto 100% no-repeat}</style></noscript>
   <div class="texto">
-    <h1>MacBooks importadas, revisadas una por una</h1>
+    <h1><span>MacBooks</span> <span>importadas,</span> <span>revisadas</span> <span>una por una</span></h1>
     <p>MacBook Pro y Air usadas, originales y en excelente estado, <span id="desde">desde S/ 749</span>. Con 10 meses de garantía y envíos a todo el Perú.</p>
     <div class="acc">
       <a class="tecla grande" href="#macbooks">Ver MacBooks</a>
@@ -62,7 +62,7 @@
     </div>
     <p id="pista" hidden>Escribe algo en tu teclado: la laptop responde.</p>
   </div>
-</section>
+</div></section>
 
 <section id="macbooks" class="banda">
   <div class="cabeza"><h2>MacBooks disponibles</h2><p><span id="escala" hidden>Las portadas están a la misma escala para que compares el tamaño real. </span>Confirmamos precio y stock por WhatsApp.</p></div>
@@ -100,8 +100,9 @@
 </section>
 
 <section id="garantia" class="banda">
-  <div class="diez"><strong>10 meses</strong><h2>de garantía en tu equipo</h2></div>
-  <div><h3>Para mantenerla vigente</h3><p>Conserva el equipo en buen estado. La garantía no cubre:</p>
+  <div class="diez"><h2>10 meses de garantía</h2><p>Si compras hoy, te cubre hasta el <strong id="hasta">décimo mes</strong>.</p></div>
+  <div id="meses" aria-hidden="true"></div>
+  <div class="cubre"><h3>Para mantenerla vigente</h3><p>Conserva el equipo en buen estado. La garantía no cubre:</p>
     <ul><li>Golpes</li><li>Contacto con líquidos</li><li>Manipulaciones o reparaciones externas</li></ul></div>
   <div class="redes"><h3>Compruébalo con otros clientes</h3><p>Tenemos 4 años de experiencia en el mercado. Mira lo que cuentan quienes ya compraron.</p>
     <a href="https://www.facebook.com/KeyBoxImports" target="_blank" rel="noopener"><b>Facebook</b><span>Reseñas de clientes</span></a>
@@ -147,7 +148,7 @@
 </div></dialog>
 <div id="aviso" role="status"></div>
 
-<script src="products.js?v=21"></script>
-<script src="script.js?v=21"></script>
+<script src="products.js?v=22"></script>
+<script src="script.js?v=22"></script>
 </body>
 </html>

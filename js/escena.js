@@ -150,6 +150,10 @@ export function crearEscena(canvas, { movil = false } = {}) {
   const PW = 1280, PH = Math.round(1280 * (D - 0.27) / (W - 0.17)), [cs, sx] = lienzo(PW, PH), texS = textura(cs, an);
   const matS = new T.MeshBasicMaterial({ map: texS, toneMapped: false }), pant = new T.Mesh(lamina(W - 0.17, D - 0.27, 0.035), matS);
   pant.rotation.x = Math.PI / 2; pant.position.set(0, -0.003, D / 2 - 0.035 + 0.035); bis.add(pant);
+  // al entrar en la pantalla, su imagen se funde con el color de la sección siguiente
+  const matV = new T.MeshBasicMaterial({ color: '#171f2e', transparent: true, opacity: 0, toneMapped: false }), velo = new T.Mesh(lamina(W - 0.17, D - 0.27, 0.035), matV);
+  velo.rotation.x = Math.PI / 2; velo.position.set(0, -0.006, D / 2); bis.add(velo);
+  const brillo = new T.PointLight('#8f88ff', 0, 4.5, 1.6); brillo.position.set(0, -0.75, D / 2 - 0.1); bis.add(brillo);
   const [cK, kx] = lienzo(256, 256); dibujaK(kx, 128, 128, 230, null, '#14161b');
   const marca = new T.Mesh(new T.PlaneGeometry(0.42, 0.42), new T.MeshStandardMaterial({ map: textura(cK, an), transparent: true, metalness: 0.6, roughness: 0.25 }));
   marca.rotation.x = -Math.PI / 2; marca.rotation.z = Math.PI; marca.position.set(0, TAPA + 0.0012, D / 2 - 0.035); bis.add(marca);
@@ -207,25 +211,67 @@ export function crearEscena(canvas, { movil = false } = {}) {
   const texF = textura(cf, an); const hoja = new T.Mesh(new T.PlaneGeometry(1.36, 0.34), new T.MeshStandardMaterial({ map: texF, transparent: true, roughness: 0.6 })); hoja.position.set(-BW / 2 + 0.76, BH / 2 - 0.02, BD / 2 + 0.002); cuerpo.add(hoja);
   const piso = new T.Mesh(new T.PlaneGeometry(40, 40), new T.ShadowMaterial({ color: '#04060c', opacity: 0.5 })); piso.rotation.x = -Math.PI / 2; piso.receiveShadow = true; esc.add(piso);
 
+  /* ---------- teclas que salen de la caja ---------- */
+  const azar = (n => () => { n = (n * 16807) % 2147483647; return n / 2147483647; })(4127), NT = movil ? 26 : 40, LETRAS = 'KEYBOX';
+  const COLORES = ['#6c63ff', '#3a4672', '#2ec4b6', '#e9ebf4', '#8f88ff', '#3a4672'], sueltas = [];
+  // cada tecla queda alrededor de la laptop, sin tapar la pantalla ni atravesar la caja
+  for (let i = 0, n = 0; i < NT && n < 4000; n++) {
+    const a = n * 2.39996, q = 2.35 + 1.75 * azar(), z = (azar() - 0.58) * 5.4, cerca = 1 - Math.max(0, z) * 0.06, x = Math.max(-3.2, Math.min(3.7, Math.cos(a) * q * 1.16)) * cerca, y = Math.max(0.35, 2.05 + Math.sin(a) * q * 0.8 * cerca);
+    const v = 12.6 / (12.6 - z), px = x * v, py = 4.5 + (y - 4.5) * v; if ((z > -1.7 && px > -2 && px < 2.5 && py > 0.75 && py < 4.42) || (!movil && px < -2.3 && py < 3.6) || px > 3.6 || py > 4.75 || (Math.abs(x) < 2.35 && Math.abs(z) < 2 && y < 1.15) || sueltas.some(k => Math.hypot(k.px - px, k.py - py) < 0.36)) continue;
+    sueltas.push({ x, y, z, px, py, rx: 0.85 + (azar() - 0.5) * 0.9, ry: (azar() - 0.5) * 1.3, rz: (azar() - 0.5) * 1.1, e: 0.62 + azar() * 0.62, f: azar() * 6.28, sal: azar(), c: i % 6, l: i % 6 }); i++;
+  }
+  const gTec = losa(0.42, 0.42, 0.17, 0.085, 0.045, 5), mTec = new T.InstancedMesh(gTec, new T.MeshStandardMaterial({ color: '#fff', metalness: 0.08, roughness: 0.42 }), sueltas.length);
+  sueltas.forEach((k, i) => mTec.setColorAt(i, C.set(COLORES[k.c]))); mTec.castShadow = true; mTec.frustumCulled = false; mTec.instanceMatrix.setUsage(T.DynamicDrawUsage); esc.add(mTec);
+  const gLet = lamina(0.3, 0.3, 0.001); gLet.rotateX(-Math.PI / 2); gLet.translate(0, 0.0865, 0);
+  const lets = [...LETRAS].map((l, i) => {
+    const [cv, x] = lienzo(128, 128), pinta2 = () => { x.clearRect(0, 0, 128, 128); x.fillStyle = COLORES[i] === '#e9ebf4' || COLORES[i] === '#2ec4b6' ? TINTA : '#fff'; x.textAlign = 'center'; x.textBaseline = 'middle'; x.font = '800 96px Archivo, Helvetica, Arial, sans-serif'; x.fillText(l, 64, 70); }; pinta2();
+    const suyas = sueltas.filter(k => k.l === i), tex = textura(cv, an), m = new T.InstancedMesh(gLet, new T.MeshStandardMaterial({ map: tex, transparent: true, roughness: 0.5, polygonOffset: true, polygonOffsetFactor: -2 }), suyas.length); m.frustumCulled = false; m.instanceMatrix.setUsage(T.DynamicDrawUsage); esc.add(m);
+    return { m, suyas, pinta2, tex };
+  });
+  const O = new T.Object3D(); let fase = 0;
+  function ponSueltas(t, d) {
+    const ver = t > 0.13 && d < 0.93; mTec.visible = ver; lets.forEach(q => { q.m.visible = ver; }); if (!ver) return;
+    sueltas.forEach((k, i) => {
+      const u = sale((t - 0.15 - k.sal * 0.2) / 0.55), e = k.e * Math.min(1, u * 2.2) * (1 - suave(0.6, 0.92, d)), g = (1 - u) * 5, lejos = 1 + d * d * 2.2, prof = 0.12 + (k.z + 3) * 0.045;
+      O.position.set(mez(0, k.x * lejos, u) + apx * prof * u + Math.sin(fase + k.f) * 0.05 * u, mez(0.45, (k.y - 1.7) * lejos + 1.7, u) + Math.sin(u * Math.PI) * 1.15 - apy * prof * 0.7 * u + Math.sin(fase * 0.9 + k.f * 2) * 0.09 * u, mez(0, k.z, u) + d * 1.5);
+      O.rotation.set(k.rx + g + Math.sin(fase * 0.7 + k.f) * 0.14 + apy * 0.25, k.ry + g * 0.7 + apx * 0.35, k.rz + Math.cos(fase * 0.6 + k.f) * 0.12); O.scale.setScalar(Math.max(0.0001, e)); O.updateMatrix(); mTec.setMatrixAt(i, O.matrix); k.M = (k.M || new T.Matrix4()).copy(O.matrix);
+    });
+    mTec.instanceMatrix.needsUpdate = true; for (const q of lets) { q.suyas.forEach((k, i) => q.m.setMatrixAt(i, k.M)); q.m.instanceMatrix.needsUpdate = true; }
+  }
+
   /* ---------- poses ---------- */
-  let forzada = null, modo = '', alto = 1, ancho = 1, corr = 0, corrY = 0, apX = 0, apY = 0, apx = 0, apy = 0, tHero = 0, pRev = 0;
-  const abre = g => { bis.rotation.x = -g; };
+  let forzada = null, modo = '', alto = 1, ancho = 1, zona = { x: 0, y: 0, w: 1, h: 1 }, dHero = 0, apX = 0, apY = 0, apx = 0, apy = 0, tHero = 0, pRev = 0;
+  const abre = g => { bis.rotation.x = -g; }, TG = Math.tan(13 * Math.PI / 180);
+  // la escena se encuadra en una zona del lienzo; k = 1 la lleva a ocupar el lienzo entero
+  function lente(k = 0) {
+    const h = mez(zona.h, alto, k), cx = mez(zona.x + zona.w / 2, ancho / 2, k), cy = mez(zona.y + zona.h / 2, alto / 2, k);
+    cam.aspect = ancho / alto; cam.fov = 2 * Math.atan(TG * alto / h) * 180 / Math.PI; cam.setViewOffset(ancho, alto, ancho / 2 - cx, alto / 2 - cy, ancho, alto); cam.updateProjectionMatrix();
+  }
+  const cP = new T.Vector3(), cN = new T.Vector3(), cU = new T.Vector3(), cX = new T.Vector3(), cT = new T.Vector3();
+  // mete la cámara en la pantalla: d de 0 (vista normal) a 1 (la pantalla llena todo)
+  function entra(d) {
+    matV.opacity = suave(0.42, 0.86, d); if (d <= 0) return; esc.updateMatrixWorld(true); const e = pant.matrixWorld.elements;
+    cU.set(e[4], e[5], e[6]).normalize(); cN.set(e[8], e[9], e[10]).normalize(); cP.setFromMatrixPosition(pant.matrixWorld);
+    const lejos = Math.min((D - 0.27) / (2 * TG), (W - 0.17) / (2 * TG * ancho / alto)) * 0.78, k = d * d * (3 - 2 * d);
+    // la mirada va del centro de la escena al centro de la pantalla, y la cámara se endereza con ella
+    cam.position.lerp(cX.copy(cP).addScaledVector(cN, lejos), k); cT.set(0, 1.5, 0).lerp(cP, Math.min(1, k * 2.4)); cam.up.set(0, 1, 0).lerp(cU, k).normalize(); cam.lookAt(cT); cam.up.set(0, 1, 0); cam.updateMatrixWorld();
+  }
   function pon(m) {
     if (m === modo) return; modo = m; const h = m === 'hero';
-    esc.environment = h ? envDia : envNoche; esc.environmentIntensity = h ? 1 : 1.15; caja.visible = piso.visible = h; sol.intensity = h ? 2.6 : 0.9;
+    esc.environment = h ? envDia : envNoche; esc.environmentIntensity = h ? 1 : 1.15; caja.visible = piso.visible = h; if (!h) { matV.opacity = 0; brillo.intensity = 0; mTec.visible = false; lets.forEach(q => { q.m.visible = false; }); lente(1); } sol.intensity = h ? 2.6 : 0.9;
     r.toneMappingExposure = h ? 1.02 : 1.12; vista = ''; teclas.forEach(k => { k.meta = 0; pinta(k, k.color); });
   }
   // portada: t de 0 (caja cerrada) a 1 (laptop fuera y encendida)
-  function hero(t) {
-    tHero = t; pon('hero'); const vert = forzada ?? alto / ancho > 0.9;
-    const a = sale(suave(0, 0.42, t)), b = suave(0.2, 0.68, t), c = sale(suave(0.46, 0.9, t)), d = suave(0.74, 0.96, t);
+  function hero(t, d = dHero) {
+    tHero = t; dHero = d; pon('hero'); const vert = forzada ?? !!zona.vert, v = 1 - Math.min(1, d * 1.6); d *= suave(0.55, 1, t);
+    const a = sale(suave(0, 0.42, t)), b = suave(0.2, 0.68, t), c = sale(suave(0.46, 0.9, t)), luz = suave(0.74, 0.96, t);
     caja.rotation.y = mez(-0.52, -0.42, b); 
     cubre.position.set(mez(0, -2.05, suave(0.08, 0.5, t)), mez(BH - TH / 2 + 0.05, 2.62, a) , mez(0, -2.3, suave(0.1, 0.5, t)));
     cubre.rotation.set(mez(0, 1.08, suave(0.08, 0.5, t)), mez(0, 0.1, a), mez(0, 0.2, a));
     giro.position.set(mez(0, 0.18, b), mez(BH - 0.27, 1.62, b), mez(0, 0.18, b));
-    giro.rotation.set(mez(0, 0.2, b) + apy * 0.1 * b, mez(-0.52, -0.5, b) + apx * 0.32 * b, mez(0, -0.045, b));
-    lap.rotation.set(0, 0, 0); lap.position.set(0, 0, 0); abre(1.9 * c); matS.color.setScalar(d); pantalla('inicio');
-    const dist = vert ? 13.8 : 12.6; cam.position.set(0, 4.5, dist); cam.lookAt(0, vert ? 1.42 : 1.5, 0); tornillos.forEach(o => { o.material.opacity = 0; });
+    giro.rotation.set(mez(0, 0.2, b) + apy * 0.1 * b * v, mez(-0.52, -0.5, b) + apx * 0.32 * b * v, mez(0, -0.045, b));
+    lap.rotation.set(0, 0, 0); lap.position.set(0, 0, 0); abre(1.9 * c); matS.color.setScalar(luz); pantalla('inicio');
+    brillo.intensity = 1.1 * suave(0.74, 0.96, t) * v; ponSueltas(t, d); lente(d); const dist = vert ? 13.8 : 12.6 * Math.max(1, zona.h / zona.w / 1.12); cam.position.set(0, 4.5, dist); cam.lookAt(0, vert ? 1.42 : 1.5, 0); entra(d); tornillos.forEach(o => { o.material.opacity = 0; });
   }
   // revisión: p de 0 a 3, una pose por paso
   const POSES = [
@@ -243,16 +289,18 @@ export function crearEscena(canvas, { movil = false } = {}) {
     const frenteOla = (p - 1.42) / 0.5; teclas.forEach(k => { const f = (k.x + 1.3) / 2.6 * 0.8 + (k.z - zT) / altoT * 0.2, on = p > 1.42 && p < 2.55 && frenteOla > f; const c2 = on ? VIOLETA : k.color; if (k.c !== c2) { k.c = c2; pinta(k, c2); } k.y = on ? Math.max(0, 1 - Math.abs(frenteOla - f) * 7) : 0; }); ponTeclas();
     cam.position.set(0, 0.9, q('d') * (alto > ancho ? 1.12 : 1)); cam.lookAt(0, 0, 0);
   }
-  const aplica = () => modo === 'revision' ? revision(pRev) : hero(tHero);
+  const aplica = () => modo === 'revision' ? revision(pRev) : hero(tHero, dHero);
 
   return {
     hero, revision, dibuja: () => r.render(esc, cam), renderer: r,
     // la tipografía llega después: se vuelven a dibujar los textos
-    fuentes() { leyendas(); texL.needsUpdate = true; etiqueta(); texC.needsUpdate = true; frente(); texF.needsUpdate = true; vista = ''; aplica(); },
-    tamano(w, h, dx = 0, dy = 0, tope = 2.6e6) {
-      ancho = w; alto = h; corr = dx; corrY = dy; r.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2, Math.sqrt(tope / (w * h)))); r.setSize(w, h, false);
-      cam.aspect = w / h; cam.fov = 26; cam.setViewOffset(w, h, -dx, -dy, w, h); cam.updateProjectionMatrix(); aplica();
+    fuentes() { leyendas(); texL.needsUpdate = true; etiqueta(); texC.needsUpdate = true; frente(); texF.needsUpdate = true; lets.forEach(q => { q.pinta2(); q.tex.needsUpdate = true; }); vista = ''; aplica(); },
+    // z: zona del lienzo donde se encuadra la portada, en píxeles
+    tamano(w, h, z, tope = 2.6e6) {
+      ancho = w; alto = h; zona = z || { x: 0, y: 0, w, h }; r.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2, Math.sqrt(tope / (w * h)))); r.setSize(w, h, false); lente(modo === 'revision' ? 1 : 0); aplica();
     },
+    // hace flotar las teclas; "vida" baja sola para no gastar batería
+    flota(ms, vida) { fase += ms * 0.0011 * vida; },
     apunta(x, y) { apX = x; apY = y; },
     // acerca el puntero y las teclas a su destino; devuelve true mientras algo se mueve
     paso() {
