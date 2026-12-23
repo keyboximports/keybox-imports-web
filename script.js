@@ -40,7 +40,7 @@ const CIUDADES = {
     if (/ssd|hdd|tb/i.test(t)) return ['Disco', t.replace(/(\d+)\s*(GB|TB)/i, '$1 $2')];
     return ['Detalle', t];
   });
-  const foto = (p, cls = '') => p.cover || p.photos[0] ? `<img src="${html(p.cover || p.photos[0])}" class="${p.cover ? '' : 'entera'} ${cls}" alt="${html(p.name)}" width="1200" height="900" loading="lazy" decoding="async">` : '';
+  const foto = (p, cls = '') => p.cover || p.photos[0] ? `<img src="${html(p.cover || p.photos[0])}" class="${p.cover && !p.coverFull ? '' : 'entera'} ${cls}" alt="${html(p.name)}" width="1200" height="900" loading="lazy" decoding="async">` : '';
   const precio = p => `<p class="precio"><strong>${soles(p.price)}</strong>${p.originalPrice > p.price ? `<s><span class="sr">Antes </span>${soles(p.originalPrice)}</s><em>Ahorras ${soles(p.originalPrice - p.price)}</em>` : ''}</p>`;
   const nFotos = p => p.photos.length ? `<span>${p.photos.length} ${p.photos.length === 1 ? 'foto' : 'fotos'}</span>` : '';
   const stock = p => p.availability === 'pocas' ? 'Pocas unidades' : p.availability === 'consultar' ? 'Consultar stock' : 'Disponible';
@@ -51,7 +51,9 @@ const CIUDADES = {
     <h3>${p.page ? `<a href="${html(p.page)}" data-ver="${html(p.id)}">${html(p.name)}</a>` : html(p.name)}</h3><p class="ideal">${html(p.idealFor || p.condition)}</p>
     <dl>${ficha(p).map(([a, b]) => `<dt>${html(a)}</dt><dd>${html(b)}</dd>`).join('')}</dl>
     <div class="compra">${precio(p)}<div class="acc"><button class="tecla" data-mas="${html(p.id)}">Agregar al pedido</button><a class="tecla wa" href="${html(wa(consulta(p)))}" target="_blank" rel="noopener" aria-label="Consultar ${html(p.name)} por WhatsApp">${icono('wa')}</a></div></div></article>`).join('');
-  if (macs.length > 1 && macs.every(p => p.cover)) $('#escala').hidden = false;
+  if (macs.length > 1 && macs.every(p => p.cover && !p.coverFull)) $('#escala').hidden = false;
+  if (!macs.length) $('#listaMac').innerHTML = '<p class="nada">Ahora mismo no hay MacBooks publicadas. Escríbenos por WhatsApp y te avisamos cuando lleguen.</p>';
+  if (!acc.length) $('#accesorios').hidden = $('#nav a[href="#accesorios"]').hidden = true;
   // comparación a detalle: junta las especificaciones y los "details" de cada MacBook
   const filasMac = p => new Map([['Precio', soles(p.price)], ...ficha(p), ...(p.details || [])]);
   if (macs.length > 1 && macs.some(p => p.details)) {
@@ -99,7 +101,7 @@ const CIUDADES = {
     $('#fInfo').innerHTML = `<h2 id="fNombre">${html(p.name)}</h2><p class="ideal">${html(p.idealFor || p.specs)}</p>
       <dl><dt>Condición</dt><dd>${html(p.condition)}</dd>${[...(esMac ? ficha(p) : p.fits ? [['Compatible con', p.fits]] : []), ...(p.details || [])].map(([a, b]) => `<dt>${html(a)}</dt><dd>${html(b)}</dd>`).join('')}<dt>Stock</dt><dd>${stock(p)}</dd></dl>
       <div class="barra">${precio(p)}<div class="acc"><button class="tecla grande" data-mas="${html(p.id)}">Agregar al pedido</button><a class="tecla wa grande" href="${html(wa(consulta(p)))}" target="_blank" rel="noopener">${icono('wa')}<span class="largo">Consultar por WhatsApp</span></a></div></div>
-      <ul class="notas">${(p.notes ? p.notes.map(html) : esMac ? ['10 meses de garantía', 'Revisada y libre de cuentas de iCloud', 'Video en HD antes de que decidas'] : p.category === 'fundas' ? ['El modelo de tu MacBook está grabado en su base', 'Confirmamos compatibilidad por WhatsApp'] : ['Confirmamos compatibilidad por WhatsApp']).map(t => `<li>${icono('ok')}${t}</li>`).join('')}</ul>
+      <ul class="notas">${(p.notes?.length ? p.notes.map(html) : esMac ? ['10 meses de garantía', 'Revisada y libre de cuentas de iCloud', 'Video en HD antes de que decidas'] : p.category === 'fundas' ? ['El modelo de tu MacBook está grabado en su base', 'Confirmamos compatibilidad por WhatsApp'] : ['Confirmamos compatibilidad por WhatsApp']).map(t => `<li>${icono('ok')}${t}</li>`).join('')}</ul>
       <button class="copia" data-copia="${html(p.id)}">Copiar enlace de este producto</button>`;
     dF.showModal(); dF.querySelector('.hoja').scrollTop = 0; $('#fInfo').scrollTop = 0; irFoto(inicial, false); marcaFoto(); hash('#' + id);
   }

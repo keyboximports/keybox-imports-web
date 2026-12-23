@@ -1,8 +1,8 @@
 /*
  * KEYBOX IMPORTS: página propia de cada MacBook.
  * El precio, el stock y los demás equipos se leen de products.js, así que
- * basta con cambiarlos ahí. Si quitas el equipo de products.js, esta página
- * avisa que ya no está disponible.
+ * basta con cambiarlos en el panel. Si ocultas el equipo, esta página avisa
+ * que ya no está disponible.
  */
 {
   const $ = s => document.querySelector(s), id = document.body.dataset.id, p = PRODUCTS.find(x => x.id === id);
@@ -19,7 +19,7 @@
       location.href = '../#pedido';
     };
     const ld = document.createElement('script'); ld.type = 'application/ld+json';
-    ld.textContent = JSON.stringify({ '@context': 'https://schema.org', '@type': 'Product', name: p.name, description: `${p.name} usada. ${p.specs}. 10 meses de garantía.`, brand: { '@type': 'Brand', name: 'Apple' }, image: p.photos.map(f => SITIO + f), offers: { '@type': 'Offer', url: SITIO + p.page, price: p.price, priceCurrency: 'PEN', itemCondition: 'https://schema.org/UsedCondition', availability: 'https://schema.org/' + (p.availability === 'pocas' ? 'LimitedAvailability' : 'InStock'), seller: { '@type': 'Organization', name: 'KEYBOX IMPORTS' } } });
+    ld.textContent = JSON.stringify({ '@context': 'https://schema.org', '@type': 'Product', name: p.name, description: `${p.name} ${p.condition === 'Nuevo' ? 'nueva' : 'usada'}. ${p.specs}. 10 meses de garantía.`, brand: { '@type': 'Brand', name: 'Apple' }, image: p.photos.map(f => SITIO + f), offers: { '@type': 'Offer', url: SITIO + p.page, price: p.price, priceCurrency: 'PEN', itemCondition: `https://schema.org/${p.condition === 'Nuevo' ? 'New' : 'Used'}Condition`, availability: 'https://schema.org/' + (p.availability === 'pocas' ? 'LimitedAvailability' : 'InStock'), seller: { '@type': 'Organization', name: 'KEYBOX IMPORTS' } } });
     document.head.append(ld);
   } else {
     $('.barra').hidden = true; $('#fin').hidden = false; $('#stock').textContent = 'No disponible';
