@@ -1,1 +1,2 @@
-Guarda aqui las fotos de clientes y agregalas en opiniones.js
+Fotos de clientes con su equipo. Se listan en opiniones.js (CLIENTES).
+Pide permiso antes de publicar cada foto y revisa que no se vean DNI, telefonos ni direcciones.

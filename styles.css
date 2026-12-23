@@ -170,9 +170,30 @@ dt,dd{padding:9px 0;border-top:1px solid var(--linea)}dt{color:var(--gris);paddi
 .mando{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:26px 48px;margin-top:clamp(32px,4vw,56px)}
 #nombres{display:flex;flex-wrap:wrap;gap:12px 9px;max-width:760px}
 #nombres .tecla[aria-pressed=true]{--c:var(--boton);--b:var(--boton2)}
-#clientes{margin-top:clamp(48px,6vw,88px)}#clientes h3{margin-bottom:18px}
-.tira{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:8px}
-.tira figure{flex:0 0 clamp(210px,23vw,300px);scroll-snap-align:start}.tira img{width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:18px;background:var(--fondo3)}.tira figcaption{margin-top:10px;color:var(--gris)}
+#clientes,#chats{margin-top:clamp(64px,8vw,128px)}
+.sub{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:18px 40px;margin-bottom:clamp(22px,2.6vw,36px)}
+.sub h3{font-size:clamp(30px,3.600vw,54px);font-weight:800;font-stretch:112%;line-height:1.02;letter-spacing:-.03em;max-width:13em;text-wrap:balance}
+.sub p{max-width:26em;color:var(--gris)}
+.muro{display:grid;gap:26px}
+.muro .fila{display:flex;gap:12px}
+.muro figure{flex:var(--r) 1 0;min-width:0;margin:0}
+.muro img{display:block;width:100%;aspect-ratio:var(--r);object-fit:cover;border-radius:16px;background:var(--fondo3)}
+.muro figcaption{padding:9px 2px 0;color:var(--gris);font-size:15px;line-height:1.3}
+.muro figcaption b{display:block;color:var(--txt);font-size:16px}
+.hilos{columns:3;column-gap:20px}
+.hilos figure{break-inside:avoid;margin:0 0 26px}
+.hilos img{display:block;width:100%;height:auto;border-radius:16px}
+.hilos figcaption{margin-top:10px;color:var(--gris)}
+.muro:focus-visible,.hilos:focus-visible{outline:3px solid var(--lila);outline-offset:6px;border-radius:16px}
+@media (max-width:1000px){.hilos{columns:2}}
+@media (max-width:699px){
+  #opiniones .muro,#opiniones .hilos{display:flex;align-items:flex-start;gap:12px;columns:auto;margin-inline:calc(-1*var(--lado));padding-inline:var(--lado);scroll-padding-inline:var(--lado);overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior-x:contain}
+  .muro::-webkit-scrollbar,.hilos::-webkit-scrollbar{display:none}
+  .muro .fila{display:contents}
+  .muro figure{flex:0 0 clamp(190px,calc(330px*var(--r)),82vw);scroll-snap-align:start}
+  .muro img{height:330px;aspect-ratio:auto}
+  .hilos figure{flex:0 0 min(80vw,340px);margin:0;scroll-snap-align:start}
+}
 .aval{display:inline-block;margin-top:28px;padding:4px 0;font-size:17px;text-decoration:underline;text-decoration-color:var(--agua);text-decoration-thickness:2px;text-underline-offset:6px}.aval b{font-weight:800;font-stretch:112%}
 
 /* ---------- garantía ---------- */

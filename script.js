@@ -155,7 +155,29 @@ const CIUDADES = {
     noms.onclick = citas.onclick = e => { const t = e.target.closest('[data-i]'); if (t) ir(+t.dataset.i); };
     citas.addEventListener('keydown', e => { const d = { ArrowLeft: -1, ArrowRight: 1 }[e.key]; if (d) { e.preventDefault(); ir(cual + d); } });
   } else { $('#opiniones').hidden = true; $('.aval').hidden = true; $('#nav a[href="#opiniones"]').hidden = true; }
-  if (typeof CLIENTES === 'object' && CLIENTES.length) { $('#clientes').hidden = false; $('#clientes .tira').innerHTML = CLIENTES.map(c => `<figure><img src="${html(c.foto)}" alt="${html(c.texto || 'Cliente con su equipo')}" loading="lazy">${c.texto ? `<figcaption>${html(c.texto)}</figcaption>` : ''}</figure>`).join(''); }
+  /* fotos de clientes: filas que llenan el ancho sin recortar a nadie */
+  if (typeof CLIENTES === 'object' && CLIENTES.length) {
+    const caja = $('#clientes .muro'), figs = CLIENTES.map(c => {
+      const f = document.createElement('figure'), quien = [c.nombre, c.lugar].filter(Boolean).join(', ');
+      f.innerHTML = `<img src="${html(c.foto)}" alt="${html((c.nombre || 'Cliente') + ' con su equipo' + (c.lugar ? ', entrega en ' + c.lugar : ''))}" loading="lazy" decoding="async"><figcaption><b>${html(quien || 'Cliente KEYBOX')}</b>${c.equipo ? html(c.equipo) : ''}</figcaption>`;
+      f.r = c.ancho && c.alto ? c.ancho / c.alto : 1; f.style.setProperty('--r', f.r);
+      if (!c.ancho) f.firstChild.addEventListener('load', e => { f.r = e.target.naturalWidth / e.target.naturalHeight; f.style.setProperty('--r', f.r); filas(true); }, { once: true });
+      return f;
+    });
+    let antes = 0;
+    const filas = ya => {
+      const w = caja.clientWidth, suma = figs.reduce((s, f) => s + f.r, 0), n = Math.max(1, Math.round(suma * (w > 1000 ? 280 : 230) / w));
+      if (!ya && n === antes) return; antes = n;
+      const fs = Array.from({ length: n }, () => { const d = document.createElement('div'); d.className = 'fila'; return d; });
+      let va = 0; figs.forEach(f => { fs[Math.min(n - 1, Math.floor((va + f.r / 2) / (suma / n)))].append(f); va += f.r; });
+      caja.replaceChildren(...fs);
+    };
+    $('#clientes').hidden = false; filas(true); new ResizeObserver(() => filas()).observe(caja);
+  }
+  if (typeof CHATS === 'object' && CHATS.length) {
+    $('#chats').hidden = false;
+    $('#chats .hilos').innerHTML = CHATS.map(c => `<figure><img src="${html(c.foto)}" alt="${html('Mensaje de WhatsApp: ' + c.texto)}" ${c.ancho ? `width="${+c.ancho}" height="${+c.alto}"` : ''} loading="lazy" decoding="async"><figcaption>${html(c.quien)}</figcaption></figure>`).join('');
+  }
 
   /* ---------- mapa del Perú hecho de teclas ---------- */
   const PERU = '12-2,12-2,12-4,11-5,11-6 19-1,9-14,7-16,1-1 6-16,0-2 6-17,0-4 5-14,0-18,1-16,0-17,2-15,3-13,4-11,4-12,5-11,5-12,6-11,6-13 21-1,7-15,7-15,8-17,8-17,9-17,10-16,10-15,10-15,10-16,11-14,12-13,13-12,15-10,17-8,19-5,20-4,22-2';
