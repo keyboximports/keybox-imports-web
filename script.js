@@ -49,13 +49,13 @@ const CIUDADES = {
   $('#listaMac').innerHTML = macs.map(p => `<article class="mac" id="p-${html(p.id)}">
     <button class="foto" data-ver="${html(p.id)}" aria-label="Ver fotos y detalles de ${html(p.name)}">${foto(p)}${nFotos(p)}</button>
     <h3>${html(p.name)}</h3><p class="ideal">${html(p.idealFor || p.condition)}</p>
-    <dl>${ficha(p).map(([a, b]) => `<dt>${a}</dt><dd>${html(b)}</dd>`).join('')}</dl>
+    <dl>${ficha(p).map(([a, b]) => `<dt>${html(a)}</dt><dd>${html(b)}</dd>`).join('')}</dl>
     <div class="compra">${precio(p)}<div class="acc"><button class="tecla" data-mas="${html(p.id)}">Agregar al pedido</button><a class="tecla wa" href="${html(wa(consulta(p)))}" target="_blank" rel="noopener" aria-label="Consultar ${html(p.name)} por WhatsApp">${icono('wa')}</a></div></div></article>`).join('');
   if (macs.length > 1 && macs.every(p => p.cover)) $('#escala').hidden = false;
   const pintaAcc = cat => {
     $('#listaAcc').innerHTML = acc.filter(p => !cat || p.category === cat).map(p => `<article class="ac" id="p-${html(p.id)}">
       <button class="foto" data-ver="${html(p.id)}" aria-label="Ver fotos y detalles de ${html(p.name)}">${foto(p)}</button>
-      <h3>${html(p.name)}</h3><p>${html(p.condition)}. ${html(p.fits || p.specs)}</p>
+      <h3>${html(p.name)}</h3><p>${html(p.condition)}. ${html(p.fits || p.idealFor || p.specs)}</p>
       <div class="pie"><strong>${soles(p.price)}${p.originalPrice > p.price ? `<s>${soles(p.originalPrice)}</s>` : ''}</strong><button class="tecla" data-mas="${html(p.id)}" aria-label="Agregar ${html(p.name)} al pedido">Agregar</button></div></article>`).join('');
   };
   pintaAcc('');
@@ -90,9 +90,9 @@ const CIUDADES = {
     fotos.innerHTML = p.photos.map((f, i) => `<figure><img src="${html(f)}" alt="${html(p.name)}, foto ${i + 1} de ${p.photos.length}" ${i === inicial ? '' : 'loading="lazy"'}></figure>`).join('') || `<figure>${foto(p)}</figure>`;
     $('#minis').innerHTML = p.photos.map((f, i) => `<button data-n="${i}" aria-label="Ver foto ${i + 1}"><img src="${html(f)}" alt="" loading="lazy"></button>`).join(''); $('#fAnt').hidden = $('#fSig').hidden = $('#minis').hidden = p.photos.length < 2;
     $('#fInfo').innerHTML = `<h2 id="fNombre">${html(p.name)}</h2><p class="ideal">${html(p.idealFor || p.specs)}</p>
-      <dl><dt>Condición</dt><dd>${html(p.condition)}</dd>${(esMac ? ficha(p) : p.fits ? [['Compatible con', p.fits]] : []).map(([a, b]) => `<dt>${a}</dt><dd>${html(b)}</dd>`).join('')}<dt>Stock</dt><dd>${stock(p)}</dd></dl>
+      <dl><dt>Condición</dt><dd>${html(p.condition)}</dd>${[...(esMac ? ficha(p) : p.fits ? [['Compatible con', p.fits]] : []), ...(p.details || [])].map(([a, b]) => `<dt>${html(a)}</dt><dd>${html(b)}</dd>`).join('')}<dt>Stock</dt><dd>${stock(p)}</dd></dl>
       ${precio(p)}<div class="acc"><button class="tecla grande" data-mas="${html(p.id)}">Agregar al pedido</button><a class="tecla wa grande" href="${html(wa(consulta(p)))}" target="_blank" rel="noopener">${icono('wa')}Consultar por WhatsApp</a></div>
-      <ul class="notas">${(esMac ? ['10 meses de garantía', 'Revisada y libre de cuentas de iCloud', 'Video en HD antes de que decidas'] : p.category === 'fundas' ? ['El modelo de tu MacBook está grabado en su base', 'Confirmamos compatibilidad por WhatsApp'] : ['Confirmamos compatibilidad por WhatsApp']).map(t => `<li>${icono('ok')}${t}</li>`).join('')}</ul>
+      <ul class="notas">${(p.notes ? p.notes.map(html) : esMac ? ['10 meses de garantía', 'Revisada y libre de cuentas de iCloud', 'Video en HD antes de que decidas'] : p.category === 'fundas' ? ['El modelo de tu MacBook está grabado en su base', 'Confirmamos compatibilidad por WhatsApp'] : ['Confirmamos compatibilidad por WhatsApp']).map(t => `<li>${icono('ok')}${t}</li>`).join('')}</ul>
       <button class="copia" data-copia="${html(p.id)}">Copiar enlace de este producto</button>`;
     dF.showModal(); dF.querySelector('.hoja').scrollTop = 0; $('#fInfo').scrollTop = 0; irFoto(inicial, false); marcaFoto(); hash('#' + id);
   }

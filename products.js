@@ -28,6 +28,8 @@
  *  coverPhoto    -> (opcional) número de la foto con la que se abre la galería (1 = la primera).
  *  idealFor      -> (opcional) una frase corta sobre para quién es el equipo.
  *  fits          -> (opcional) con qué modelos funciona el accesorio.
+ *  details       -> (opcional) más datos para la ficha: [["Colores", "Negro o blanco"], ...]
+ *  notes         -> (opcional) frases con visto bueno al final de la ficha: ["Texto", ...]
  *
  * Los textos marcados [EDITAR] son de ejemplo y deben ser reemplazados
  * por KEYBOX IMPORTS con información real antes de publicar.
@@ -125,6 +127,30 @@ const PRODUCTS = [
       "assets/products/macbook-air-2017-3.webp",
       "assets/products/macbook-air-2017-4.webp",
       "assets/products/macbook-air-2017-5.webp",
+    ],
+    badge: "",
+  },
+  {
+    id: "cepillo-5-en-1",
+    category: "otros",
+    name: "Cepillo multifuncional 5 en 1",
+    condition: "Nuevo",
+    specs: "Negro con rojo o blanco",
+    price: 10,
+    originalPrice: 40,
+    availability: "disponible",
+    icon: "other",
+    cover: "assets/portadas/cepillo-5-en-1.webp",
+    idealFor: "Para limpiar cualquier dispositivo y cuidar tu MacBook",
+    details: [
+      ["Incluye", "Cepillo, extractor de teclas, punta metálica, esponja y cepillo fino"],
+      ["Extractor", "Solo para teclados mecánicos, no para las teclas de tu MacBook"],
+      ["Colores", "Negro con rojo o blanco"],
+    ],
+    notes: ["Dinos qué color prefieres al enviar tu pedido"],
+    photos: [
+      "assets/products/cepillo-5-en-1-1.webp",
+      "assets/products/cepillo-5-en-1-2.webp",
     ],
     badge: "",
   },

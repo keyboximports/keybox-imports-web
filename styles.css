@@ -104,12 +104,13 @@ dt,dd{padding:9px 0;border-top:1px solid var(--linea)}dt{color:var(--gris);paddi
 .precio s{color:var(--gris)}.precio em{font-style:normal;font-weight:600;color:var(--agua)}
 .compra .acc{flex-wrap:nowrap;gap:10px}.compra .acc .tecla:first-child{flex:1}
 #accesorios{padding-top:0;scroll-margin-top:32px}
-#listaAcc{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,218px),1fr));gap:34px clamp(14px,1.800vw,24px)}
+#listaAcc{display:grid;grid-template-columns:repeat(3,1fr);gap:34px clamp(14px,1.800vw,24px)}
+@media(min-width:1180px){#listaAcc{grid-template-columns:repeat(6,1fr)}}
 .ac{display:flex;flex-direction:column}
 .ac .foto{aspect-ratio:1/1}
 .ac .foto img{position:absolute;inset:11%;width:78%;height:78%;object-fit:contain}
 .ac .foto img.entera{inset:0;width:100%;height:100%;object-fit:cover}
-.ac h3{font-size:18px;margin-top:14px}.ac p{font-size:15px;color:var(--gris);margin:4px 0 12px}
+.ac h3{font-size:18px;margin-top:14px;text-wrap:balance}.ac p{font-size:15px;color:var(--gris);margin:4px 0 12px}
 .ac .pie{margin-top:auto;display:flex;align-items:center;justify-content:space-between;gap:8px}
 .ac .pie strong{font-size:23px;font-weight:800;letter-spacing:-.02em;white-space:nowrap}.ac .pie strong{position:relative}.ac .pie s{position:absolute;left:0;bottom:100%;font-size:14px;color:var(--gris);font-weight:400;letter-spacing:0}.ac .pie:has(s){padding-top:12px}
 #filtros{display:flex;flex-wrap:wrap;gap:8px}
